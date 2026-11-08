@@ -63,7 +63,7 @@ export default function App() {
       setSalidas(ordenadas);
     } catch (err) {
       console.error('Error de conexión:', err);
-      setErrorConexion('No se pudo establecer conexión con el servidor (http://localhost:3000).');
+      setErrorConexion('No se pudo establecer conexión con el servidor (http://localhost:3001).');
     } finally {
       setCargando(false);
     }

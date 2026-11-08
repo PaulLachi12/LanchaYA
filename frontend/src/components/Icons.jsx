@@ -95,3 +95,4 @@ export function IconTrash({ className = '', size = 14 }) {
     </svg>
   );
 }
+
