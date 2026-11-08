@@ -1,4 +1,5 @@
 import React from 'react';
+import { IconSearch, IconClose } from './Icons';
 
 export default function Filtros({
   filtros,
@@ -7,36 +8,84 @@ export default function Filtros({
   onLimpiarFiltros,
   totalResultados
 }) {
-  const hayFiltrosActivos =
+  const tieneFiltros =
     Boolean(filtros.destino) ||
     Boolean(filtros.fecha) ||
     Boolean(filtros.tipo) ||
     Boolean(filtros.busqueda);
 
   return (
-    <section className="filtros-panel" aria-label="Filtros de búsqueda de salidas">
-      <div className="filtros-header">
-        <div>
-          <h2 className="filtros-titulo">🔍 Buscar y filtrar salidas</h2>
-          <p className="filtros-subtitulo">
-            Filtra por destino, fecha, tipo de embarcación o nombre de empresa
-          </p>
+    <nav className="filter-shelf" aria-label="Filtros de itinerario fluvial">
+      <div className="filter-shelf__bar">
+        {/* Búsqueda por texto integrada estilo Apple spotlight */}
+        <div className="filter-searchbox">
+          <IconSearch size={16} className="filter-searchbox__icon" />
+          <input
+            type="search"
+            name="busqueda"
+            placeholder="Buscar por empresa o embarcación..."
+            value={filtros.busqueda}
+            onChange={(e) => onChangeFiltro('busqueda', e.target.value)}
+            className="filter-searchbox__input"
+            aria-label="Buscar salidas por nombre"
+          />
+          {filtros.busqueda && (
+            <button
+              type="button"
+              className="filter-searchbox__clear"
+              onClick={() => onChangeFiltro('busqueda', '')}
+              aria-label="Borrar búsqueda"
+            >
+              <IconClose size={14} />
+            </button>
+          )}
         </div>
-        <span className="resultados-contador">
-          {totalResultados} {totalResultados === 1 ? 'salida encontrada' : 'salidas encontradas'}
-        </span>
+
+        {/* Segmented controls para tipo de transporte */}
+        <div className="segmented-group" role="radiogroup" aria-label="Filtrar por tipo">
+          <button
+            type="button"
+            className={`segmented-item ${filtros.tipo === '' ? 'is-active' : ''}`}
+            onClick={() => onChangeFiltro('tipo', '')}
+          >
+            Todos
+          </button>
+          <button
+            type="button"
+            className={`segmented-item ${filtros.tipo === 'rapido' ? 'is-active' : ''}`}
+            onClick={() => onChangeFiltro('tipo', 'rapido')}
+          >
+            Rápidos
+          </button>
+          <button
+            type="button"
+            className={`segmented-item ${filtros.tipo === 'lancha' ? 'is-active' : ''}`}
+            onClick={() => onChangeFiltro('tipo', 'lancha')}
+          >
+            Lanchas
+          </button>
+          <button
+            type="button"
+            className={`segmented-item ${filtros.tipo === 'deslizador' ? 'is-active' : ''}`}
+            onClick={() => onChangeFiltro('tipo', 'deslizador')}
+          >
+            Deslizadores
+          </button>
+        </div>
       </div>
 
-      <div className="filtros-grid">
-        <div className="filtro-campo">
-          <label htmlFor="filtro-destino">Destino</label>
+      {/* Selects secundarios: destino y fecha */}
+      <div className="filter-shelf__selectors">
+        <div className="filter-select-wrapper">
+          <label htmlFor="filtro-destino" className="filter-label">Destino fluvial</label>
           <select
             id="filtro-destino"
             name="destino"
             value={filtros.destino}
             onChange={(e) => onChangeFiltro('destino', e.target.value)}
+            className="apple-select"
           >
-            <option value="">Todos los destinos</option>
+            <option value="">Cualquier destino ({destinos.length})</option>
             {destinos.map((dest) => (
               <option key={dest} value={dest}>
                 {dest}
@@ -45,63 +94,33 @@ export default function Filtros({
           </select>
         </div>
 
-        <div className="filtro-campo">
-          <label htmlFor="filtro-fecha">Fecha de viaje</label>
+        <div className="filter-select-wrapper">
+          <label htmlFor="filtro-fecha" className="filter-label">Fecha de partida</label>
           <input
             id="filtro-fecha"
             type="date"
             name="fecha"
             value={filtros.fecha}
             onChange={(e) => onChangeFiltro('fecha', e.target.value)}
+            className="apple-date-input"
           />
         </div>
 
-        <div className="filtro-campo">
-          <label htmlFor="filtro-tipo">Tipo de embarcación</label>
-          <select
-            id="filtro-tipo"
-            name="tipo"
-            value={filtros.tipo}
-            onChange={(e) => onChangeFiltro('tipo', e.target.value)}
-          >
-            <option value="">Todos los tipos</option>
-            <option value="rapido">🚤 Rápido</option>
-            <option value="lancha">🚢 Lancha</option>
-            <option value="deslizador">⚡ Deslizador</option>
-          </select>
-        </div>
-
-        <div className="filtro-campo">
-          <label htmlFor="filtro-busqueda">Empresa o embarcación</label>
-          <input
-            id="filtro-busqueda"
-            type="search"
-            name="busqueda"
-            placeholder="Ej. Río Itaya, Eduardo VII..."
-            value={filtros.busqueda}
-            onChange={(e) => onChangeFiltro('busqueda', e.target.value)}
-          />
+        <div className="filter-summary">
+          <span className="summary-count">
+            <strong>{totalResultados}</strong> {totalResultados === 1 ? 'salida disponible' : 'salidas disponibles'}
+          </span>
+          {tieneFiltros && (
+            <button
+              type="button"
+              className="text-link-action"
+              onClick={onLimpiarFiltros}
+            >
+              Restablecer
+            </button>
+          )}
         </div>
       </div>
-
-      {hayFiltrosActivos && (
-        <div className="filtros-acciones">
-          <div className="chips-activos">
-            {filtros.destino && <span className="chip-filtro">Destino: {filtros.destino}</span>}
-            {filtros.fecha && <span className="chip-filtro">Fecha: {filtros.fecha}</span>}
-            {filtros.tipo && <span className="chip-filtro">Tipo: {filtros.tipo}</span>}
-            {filtros.busqueda && <span className="chip-filtro">Búsqueda: "{filtros.busqueda}"</span>}
-          </div>
-          <button
-            type="button"
-            className="btn-limpiar"
-            onClick={onLimpiarFiltros}
-          >
-            ✕ Limpiar filtros
-          </button>
-        </div>
-      )}
-    </section>
+    </nav>
   );
 }
-

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { IconClose } from './Icons';
 
 const PUERTOS_SUGERIDOS = [
   'Puerto Productores',
@@ -20,7 +21,7 @@ const DESTINOS_SUGERIDOS = [
   'Mazán'
 ];
 
-const ESTADO_INICIAL = {
+const ESTADO_VACIO = {
   empresa: '',
   embarcacion: '',
   tipo: 'rapido',
@@ -32,19 +33,13 @@ const ESTADO_INICIAL = {
   cupos: ''
 };
 
-function formatearParaInputDateTime(isoStr) {
+function formatParaInputDateTime(isoStr) {
   if (!isoStr) return '';
-  // Toma los primeros 16 caracteres YYYY-MM-DDTHH:mm
   return String(isoStr).slice(0, 16);
 }
 
-export default function SalidaForm({
-  salidaEditar,
-  onGuardar,
-  onCancelar,
-  enviando
-}) {
-  const [formData, setFormData] = useState(ESTADO_INICIAL);
+export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, enviando }) {
+  const [formData, setFormData] = useState(ESTADO_VACIO);
   const [errores, setErrores] = useState({});
   const [errorServidor, setErrorServidor] = useState('');
 
@@ -58,24 +53,23 @@ export default function SalidaForm({
         tipo: salidaEditar.tipo || 'rapido',
         destino: salidaEditar.destino || '',
         puerto: salidaEditar.puerto || 'Puerto Productores',
-        fechaHora: formatearParaInputDateTime(salidaEditar.fechaHora),
+        fechaHora: formatParaInputDateTime(salidaEditar.fechaHora),
         duracionHoras: salidaEditar.duracionHoras ?? '',
         precio: salidaEditar.precio ?? '',
         cupos: salidaEditar.cupos ?? ''
       });
     } else {
-      // Sugerir mañana a las 06:00 por defecto al crear
-      const manana = new Date();
-      manana.setDate(manana.getDate() + 1);
-      manana.setHours(6, 0, 0, 0);
-      const offset = manana.getTimezoneOffset() * 60000;
-      const localISOTime = new Date(manana - offset).toISOString().slice(0, 16);
+      const proximoDia = new Date();
+      proximoDia.setDate(proximoDia.getDate() + 1);
+      proximoDia.setHours(6, 30, 0, 0);
+      const tzOffset = proximoDia.getTimezoneOffset() * 60000;
+      const isoLocal = new Date(proximoDia - tzOffset).toISOString().slice(0, 16);
 
       setFormData({
-        ...ESTADO_INICIAL,
-        fechaHora: localISOTime,
+        ...ESTADO_VACIO,
+        fechaHora: isoLocal,
         duracionHoras: '2',
-        cupos: '35'
+        cupos: '30'
       });
     }
     setErrores({});
@@ -94,64 +88,59 @@ export default function SalidaForm({
   };
 
   const validarFormulario = () => {
-    const nuevosErrores = {};
+    const errs = {};
 
     if (!formData.empresa.trim()) {
-      nuevosErrores.empresa = 'La empresa es obligatoria.';
+      errs.empresa = 'Escribe el nombre de la empresa';
     }
-
     if (!formData.destino.trim()) {
-      nuevosErrores.destino = 'El destino es obligatorio.';
+      errs.destino = 'Indica el destino';
     }
-
     if (!formData.puerto.trim()) {
-      nuevosErrores.puerto = 'El puerto de embarque es obligatorio.';
+      errs.puerto = 'Selecciona o escribe el puerto';
     }
-
     if (!formData.fechaHora.trim()) {
-      nuevosErrores.fechaHora = 'La fecha y hora de salida son obligatorias.';
+      errs.fechaHora = 'Indica fecha y hora de partida';
     } else {
-      const fechaSeleccionada = new Date(formData.fechaHora);
-      if (Number.isNaN(fechaSeleccionada.getTime())) {
-        nuevosErrores.fechaHora = 'Formato de fecha y hora inválido.';
-      } else if (!esEdicion && fechaSeleccionada < new Date()) {
-        nuevosErrores.fechaHora = 'La fecha y hora no pueden estar en el pasado al registrar.';
+      const fecha = new Date(formData.fechaHora);
+      if (Number.isNaN(fecha.getTime())) {
+        errs.fechaHora = 'Fecha no válida';
+      } else if (!esEdicion && fecha < new Date()) {
+        errs.fechaHora = 'La fecha no puede ser anterior a hoy';
       }
     }
 
-    const precioNum = Number(formData.precio);
-    if (formData.precio === '' || Number.isNaN(precioNum) || precioNum <= 0) {
-      nuevosErrores.precio = 'El precio debe ser un número mayor que 0.';
+    const p = Number(formData.precio);
+    if (formData.precio === '' || Number.isNaN(p) || p <= 0) {
+      errs.precio = 'Ingresa un precio mayor a 0';
     }
 
     if (!['lancha', 'rapido', 'deslizador'].includes(formData.tipo)) {
-      nuevosErrores.tipo = 'Seleccione un tipo válido (lancha, rapido, deslizador).';
+      errs.tipo = 'Tipo de embarcación inválido';
     }
 
     if (formData.duracionHoras !== '' && Number(formData.duracionHoras) <= 0) {
-      nuevosErrores.duracionHoras = 'La duración debe ser mayor a 0 horas.';
+      errs.duracionHoras = 'Debe ser mayor a 0';
     }
 
     if (formData.cupos !== '' && Number(formData.cupos) < 0) {
-      nuevosErrores.cupos = 'Los cupos no pueden ser negativos.';
+      errs.cupos = 'Los cupos no pueden ser negativos';
     }
 
-    setErrores(nuevosErrores);
-    return Object.keys(nuevosErrores).length === 0;
+    setErrores(errs);
+    return Object.keys(errs).length === 0;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorServidor('');
 
-    if (!validarFormulario()) {
-      return;
-    }
+    if (!validarFormulario()) return;
 
     try {
       await onGuardar({
         empresa: formData.empresa.trim(),
-        embarcacion: formData.embarcacion.trim() || 'Embarcación Principal',
+        embarcacion: formData.embarcacion.trim() || 'Embarcación fluvial',
         tipo: formData.tipo,
         destino: formData.destino.trim(),
         puerto: formData.puerto.trim(),
@@ -165,214 +154,236 @@ export default function SalidaForm({
         err.response?.data?.error ||
         err.response?.data?.mensaje ||
         err.message ||
-        'Ocurrió un error al guardar la salida.';
+        'No se pudo guardar la salida';
       setErrorServidor(msg);
     }
   };
 
   return (
-    <div className="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="form-titulo">
-      <div className="modal-card">
-        <div className="modal-header">
-          <h2 id="form-titulo">
-            {esEdicion ? '✏️ Editar Salida Fluvial' : '➕ Registrar Nueva Salida'}
-          </h2>
+    <div className="sheet-backdrop" onClick={onCancelar} role="presentation">
+      <div
+        className="sheet-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-headline"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <header className="sheet-header">
+          <div className="sheet-headline">
+            <span className="sheet-eyebrow">Itinerario de Iquitos</span>
+            <h2 id="modal-headline">
+              {esEdicion ? 'Editar salida programada' : 'Registrar nueva salida fluvial'}
+            </h2>
+          </div>
           <button
             type="button"
-            className="btn-cerrar-modal"
+            className="sheet-close"
             onClick={onCancelar}
-            aria-label="Cerrar formulario"
+            aria-label="Cerrar ventana"
           >
-            ✕
+            <IconClose size={16} />
           </button>
-        </div>
+        </header>
 
         {errorServidor && (
-          <div className="alerta-error" role="alert">
-            ⚠️ {errorServidor}
+          <div className="notice-banner notice-banner--error" role="alert">
+            {errorServidor}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="salida-form" noValidate>
-          <div className="form-grid">
-            <div className="form-campo">
-              <label htmlFor="empresa">
-                Empresa Fluvial <span className="obligatorio">*</span>
-              </label>
-              <input
-                id="empresa"
-                name="empresa"
-                type="text"
-                placeholder="Ej. Transportes Río Itaya"
-                value={formData.empresa}
-                onChange={handleChange}
-                className={errores.empresa ? 'input-error' : ''}
-              />
-              {errores.empresa && <span className="texto-error">{errores.empresa}</span>}
-            </div>
+        <form onSubmit={handleSubmit} className="apple-form" noValidate>
+          <div className="form-sections">
+            {/* Bloque 1: Operador y Embarcación */}
+            <fieldset className="form-group">
+              <legend className="form-group-title">Operador y nave</legend>
+              <div className="fields-row">
+                <div className="field-item">
+                  <label htmlFor="empresa" className="field-label">Empresa fluvial</label>
+                  <input
+                    id="empresa"
+                    name="empresa"
+                    type="text"
+                    placeholder="Ej. Transportes Río Itaya"
+                    value={formData.empresa}
+                    onChange={handleChange}
+                    className={`apple-input ${errores.empresa ? 'is-invalid' : ''}`}
+                  />
+                  {errores.empresa && <span className="field-error">{errores.empresa}</span>}
+                </div>
 
-            <div className="form-campo">
-              <label htmlFor="embarcacion">Nombre de Embarcación</label>
-              <input
-                id="embarcacion"
-                name="embarcacion"
-                type="text"
-                placeholder="Ej. Don José II"
-                value={formData.embarcacion}
-                onChange={handleChange}
-              />
-            </div>
+                <div className="field-item">
+                  <label htmlFor="embarcacion" className="field-label">Embarcación</label>
+                  <input
+                    id="embarcacion"
+                    name="embarcacion"
+                    type="text"
+                    placeholder="Ej. Don José II"
+                    value={formData.embarcacion}
+                    onChange={handleChange}
+                    className="apple-input"
+                  />
+                </div>
+              </div>
 
-            <div className="form-campo">
-              <label htmlFor="tipo">
-                Tipo de Embarcación <span className="obligatorio">*</span>
-              </label>
-              <select
-                id="tipo"
-                name="tipo"
-                value={formData.tipo}
-                onChange={handleChange}
-                className={errores.tipo ? 'input-error' : ''}
-              >
-                <option value="rapido">🚤 Rápido</option>
-                <option value="lancha">🚢 Lancha (Motonave)</option>
-                <option value="deslizador">⚡ Deslizador</option>
-              </select>
-              {errores.tipo && <span className="texto-error">{errores.tipo}</span>}
-            </div>
+              <div className="field-item field-item--full">
+                <label htmlFor="tipo" className="field-label">Categoría de servicio</label>
+                <div className="radio-segment">
+                  {[
+                    { val: 'rapido', label: 'Rápido' },
+                    { val: 'lancha', label: 'Lancha' },
+                    { val: 'deslizador', label: 'Deslizador' }
+                  ].map((item) => (
+                    <label
+                      key={item.val}
+                      className={`radio-segment__pill ${formData.tipo === item.val ? 'is-selected' : ''}`}
+                    >
+                      <input
+                        type="radio"
+                        name="tipo"
+                        value={item.val}
+                        checked={formData.tipo === item.val}
+                        onChange={handleChange}
+                      />
+                      <span>{item.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </fieldset>
 
-            <div className="form-campo">
-              <label htmlFor="destino">
-                Destino <span className="obligatorio">*</span>
-              </label>
-              <input
-                id="destino"
-                name="destino"
-                type="text"
-                list="lista-destinos-sugeridos"
-                placeholder="Ej. Nauta, Requena, Yurimaguas..."
-                value={formData.destino}
-                onChange={handleChange}
-                className={errores.destino ? 'input-error' : ''}
-              />
-              <datalist id="lista-destinos-sugeridos">
-                {DESTINOS_SUGERIDOS.map((d) => (
-                  <option key={d} value={d} />
-                ))}
-              </datalist>
-              {errores.destino && <span className="texto-error">{errores.destino}</span>}
-            </div>
+            {/* Bloque 2: Ruta y Horario */}
+            <fieldset className="form-group">
+              <legend className="form-group-title">Ruta y horario</legend>
+              <div className="fields-row">
+                <div className="field-item">
+                  <label htmlFor="puerto" className="field-label">Puerto de partida (Iquitos)</label>
+                  <input
+                    id="puerto"
+                    name="puerto"
+                    type="text"
+                    list="datalist-puertos"
+                    placeholder="Puerto Productores"
+                    value={formData.puerto}
+                    onChange={handleChange}
+                    className={`apple-input ${errores.puerto ? 'is-invalid' : ''}`}
+                  />
+                  <datalist id="datalist-puertos">
+                    {PUERTOS_SUGERIDOS.map((p) => (
+                      <option key={p} value={p} />
+                    ))}
+                  </datalist>
+                  {errores.puerto && <span className="field-error">{errores.puerto}</span>}
+                </div>
 
-            <div className="form-campo">
-              <label htmlFor="puerto">
-                Puerto de Salida (Iquitos) <span className="obligatorio">*</span>
-              </label>
-              <input
-                id="puerto"
-                name="puerto"
-                type="text"
-                list="lista-puertos-sugeridos"
-                placeholder="Ej. Puerto Productores, Puerto Henry..."
-                value={formData.puerto}
-                onChange={handleChange}
-                className={errores.puerto ? 'input-error' : ''}
-              />
-              <datalist id="lista-puertos-sugeridos">
-                {PUERTOS_SUGERIDOS.map((p) => (
-                  <option key={p} value={p} />
-                ))}
-              </datalist>
-              {errores.puerto && <span className="texto-error">{errores.puerto}</span>}
-            </div>
+                <div className="field-item">
+                  <label htmlFor="destino" className="field-label">Destino</label>
+                  <input
+                    id="destino"
+                    name="destino"
+                    type="text"
+                    list="datalist-destinos"
+                    placeholder="Nauta, Requena..."
+                    value={formData.destino}
+                    onChange={handleChange}
+                    className={`apple-input ${errores.destino ? 'is-invalid' : ''}`}
+                  />
+                  <datalist id="datalist-destinos">
+                    {DESTINOS_SUGERIDOS.map((d) => (
+                      <option key={d} value={d} />
+                    ))}
+                  </datalist>
+                  {errores.destino && <span className="field-error">{errores.destino}</span>}
+                </div>
+              </div>
 
-            <div className="form-campo">
-              <label htmlFor="fechaHora">
-                Fecha y Hora de Salida <span className="obligatorio">*</span>
-              </label>
-              <input
-                id="fechaHora"
-                name="fechaHora"
-                type="datetime-local"
-                value={formData.fechaHora}
-                onChange={handleChange}
-                className={errores.fechaHora ? 'input-error' : ''}
-              />
-              {errores.fechaHora && <span className="texto-error">{errores.fechaHora}</span>}
-            </div>
+              <div className="fields-row">
+                <div className="field-item">
+                  <label htmlFor="fechaHora" className="field-label">Fecha y hora de zarpe</label>
+                  <input
+                    id="fechaHora"
+                    name="fechaHora"
+                    type="datetime-local"
+                    value={formData.fechaHora}
+                    onChange={handleChange}
+                    className={`apple-input ${errores.fechaHora ? 'is-invalid' : ''}`}
+                  />
+                  {errores.fechaHora && <span className="field-error">{errores.fechaHora}</span>}
+                </div>
 
-            <div className="form-campo">
-              <label htmlFor="precio">
-                Precio del Pasaje (S/) <span className="obligatorio">*</span>
-              </label>
-              <input
-                id="precio"
-                name="precio"
-                type="number"
-                min="1"
-                step="0.5"
-                placeholder="Ej. 50"
-                value={formData.precio}
-                onChange={handleChange}
-                className={errores.precio ? 'input-error' : ''}
-              />
-              {errores.precio && <span className="texto-error">{errores.precio}</span>}
-            </div>
+                <div className="field-item">
+                  <label htmlFor="duracionHoras" className="field-label">Duración estimada (horas)</label>
+                  <input
+                    id="duracionHoras"
+                    name="duracionHoras"
+                    type="number"
+                    min="0.5"
+                    step="0.5"
+                    placeholder="2"
+                    value={formData.duracionHoras}
+                    onChange={handleChange}
+                    className="apple-input"
+                  />
+                </div>
+              </div>
+            </fieldset>
 
-            <div className="form-campo">
-              <label htmlFor="duracionHoras">Duración Estimada (horas)</label>
-              <input
-                id="duracionHoras"
-                name="duracionHoras"
-                type="number"
-                min="0.5"
-                step="0.5"
-                placeholder="Ej. 4"
-                value={formData.duracionHoras}
-                onChange={handleChange}
-                className={errores.duracionHoras ? 'input-error' : ''}
-              />
-              {errores.duracionHoras && (
-                <span className="texto-error">{errores.duracionHoras}</span>
-              )}
-            </div>
+            {/* Bloque 3: Pasajes y Disponibilidad */}
+            <fieldset className="form-group">
+              <legend className="form-group-title">Tarifa y capacidad</legend>
+              <div className="fields-row">
+                <div className="field-item">
+                  <label htmlFor="precio" className="field-label">Tarifa por pasajero (S/)</label>
+                  <input
+                    id="precio"
+                    name="precio"
+                    type="number"
+                    min="1"
+                    step="0.5"
+                    placeholder="30.00"
+                    value={formData.precio}
+                    onChange={handleChange}
+                    className={`apple-input ${errores.precio ? 'is-invalid' : ''}`}
+                  />
+                  {errores.precio && <span className="field-error">{errores.precio}</span>}
+                </div>
 
-            <div className="form-campo">
-              <label htmlFor="cupos">Cupos Disponibles</label>
-              <input
-                id="cupos"
-                name="cupos"
-                type="number"
-                min="0"
-                step="1"
-                placeholder="Ej. 30"
-                value={formData.cupos}
-                onChange={handleChange}
-                className={errores.cupos ? 'input-error' : ''}
-              />
-              {errores.cupos && <span className="texto-error">{errores.cupos}</span>}
-            </div>
+                <div className="field-item">
+                  <label htmlFor="cupos" className="field-label">Capacidad / Cupos disponibles</label>
+                  <input
+                    id="cupos"
+                    name="cupos"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="35"
+                    value={formData.cupos}
+                    onChange={handleChange}
+                    className="apple-input"
+                  />
+                </div>
+              </div>
+            </fieldset>
           </div>
 
-          <div className="form-acciones">
+          <footer className="sheet-actions">
             <button
               type="button"
-              className="btn-secundario"
+              className="apple-btn apple-btn--ghost"
               onClick={onCancelar}
               disabled={enviando}
             >
               Cancelar
             </button>
-            <button type="submit" className="btn-primario" disabled={enviando}>
-              {enviando
-                ? 'Guardando...'
-                : esEdicion
-                ? 'Guardar Cambios'
-                : 'Registrar Salida'}
+            <button
+              type="submit"
+              className="apple-btn apple-btn--primary"
+              disabled={enviando}
+            >
+              {enviando ? 'Guardando...' : esEdicion ? 'Actualizar salida' : 'Publicar salida'}
             </button>
-          </div>
+          </footer>
         </form>
       </div>
     </div>
   );
 }
-

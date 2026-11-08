@@ -9,8 +9,9 @@ import {
 import SalidaCard from './components/SalidaCard';
 import Filtros from './components/Filtros';
 import SalidaForm from './components/SalidaForm';
+import { IconPlus, IconShip } from './components/Icons';
 
-const FILTROS_INICIALES = {
+const FILTROS_DEFAULT = {
   destino: '',
   fecha: '',
   tipo: '',
@@ -20,35 +21,34 @@ const FILTROS_INICIALES = {
 export default function App() {
   const [salidas, setSalidas] = useState([]);
   const [destinos, setDestinos] = useState([]);
-  const [filtros, setFiltros] = useState(FILTROS_INICIALES);
+  const [filtros, setFiltros] = useState(FILTROS_DEFAULT);
   const [cargando, setCargando] = useState(true);
   const [errorConexion, setErrorConexion] = useState('');
 
-  // Estados para formulario (crear / editar)
+  // Modales
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [salidaEnEdicion, setSalidaEnEdicion] = useState(null);
-  const [enviandoFormulario, setEnviandoFormulario] = useState(false);
+  const [enviandoForm, setEnviandoForm] = useState(false);
 
-  // Estado para modal de confirmación de eliminación
   const [salidaAEliminar, setSalidaAEliminar] = useState(null);
   const [eliminando, setEliminando] = useState(false);
 
-  // Notificación breve de éxito
-  const [mensajeExito, setMensajeExito] = useState('');
+  // Toast tipo notificación discreta de macOS / iOS
+  const [toast, setToast] = useState('');
 
-  const mostrarToast = (texto) => {
-    setMensajeExito(texto);
+  const triggerToast = (msg) => {
+    setToast(msg);
     setTimeout(() => {
-      setMensajeExito('');
-    }, 3500);
+      setToast('');
+    }, 3200);
   };
 
   const cargarDestinos = useCallback(async () => {
     try {
-      const listaDestinos = await obtenerDestinos();
-      setDestinos(listaDestinos);
+      const data = await obtenerDestinos();
+      setDestinos(data);
     } catch (err) {
-      console.error('Error al cargar destinos:', err);
+      console.error('Error al obtener lista de destinos:', err);
     }
   }, []);
 
@@ -57,16 +57,13 @@ export default function App() {
     setErrorConexion('');
     try {
       const datos = await obtenerSalidas(filtros);
-      // Asegurar orden por fecha más próxima
       const ordenadas = [...datos].sort(
         (a, b) => new Date(a.fechaHora) - new Date(b.fechaHora)
       );
       setSalidas(ordenadas);
     } catch (err) {
-      console.error('Error al obtener salidas:', err);
-      setErrorConexion(
-        'No se pudo conectar con el servidor de LanchaYa (http://localhost:3000). Verifica que el backend esté en ejecución.'
-      );
+      console.error('Error de conexión:', err);
+      setErrorConexion('No se pudo establecer conexión con el servidor (http://localhost:3000).');
     } finally {
       setCargando(false);
     }
@@ -81,14 +78,11 @@ export default function App() {
   }, [cargarSalidas]);
 
   const handleChangeFiltro = (campo, valor) => {
-    setFiltros((prev) => ({
-      ...prev,
-      [campo]: valor
-    }));
+    setFiltros((prev) => ({ ...prev, [campo]: valor }));
   };
 
   const handleLimpiarFiltros = () => {
-    setFiltros(FILTROS_INICIALES);
+    setFiltros(FILTROS_DEFAULT);
   };
 
   const handleAbrirNuevo = () => {
@@ -101,31 +95,27 @@ export default function App() {
     setMostrarFormulario(true);
   };
 
-  const handleCerrarFormulario = () => {
+  const handleCerrarForm = () => {
     setMostrarFormulario(false);
     setSalidaEnEdicion(null);
   };
 
-  const handleGuardarSalida = async (datosSalida) => {
-    setEnviandoFormulario(true);
+  const handleGuardarSalida = async (payload) => {
+    setEnviandoForm(true);
     try {
       if (salidaEnEdicion) {
-        await actualizarSalida(salidaEnEdicion.id, datosSalida);
-        mostrarToast(`Salida hacia ${datosSalida.destino} actualizada correctamente.`);
+        await actualizarSalida(salidaEnEdicion.id, payload);
+        triggerToast(`Salida hacia ${payload.destino} actualizada`);
       } else {
-        await crearSalida(datosSalida);
-        mostrarToast(`Nueva salida hacia ${datosSalida.destino} registrada con éxito.`);
+        await crearSalida(payload);
+        triggerToast(`Salida hacia ${payload.destino} programada con éxito`);
       }
       setMostrarFormulario(false);
       setSalidaEnEdicion(null);
       await Promise.all([cargarSalidas(), cargarDestinos()]);
     } finally {
-      setEnviandoFormulario(false);
+      setEnviandoForm(false);
     }
-  };
-
-  const handleSolicitarEliminar = (salida) => {
-    setSalidaAEliminar(salida);
   };
 
   const handleConfirmarEliminar = async () => {
@@ -133,55 +123,67 @@ export default function App() {
     setEliminando(true);
     try {
       await eliminarSalida(salidaAEliminar.id);
-      mostrarToast(
-        `Salida de ${salidaAEliminar.empresa} hacia ${salidaAEliminar.destino} eliminada.`
-      );
+      triggerToast(`Salida hacia ${salidaAEliminar.destino} eliminada`);
       setSalidaAEliminar(null);
       await Promise.all([cargarSalidas(), cargarDestinos()]);
     } catch (err) {
-      alert(
-        err.response?.data?.error ||
-          'No se pudo eliminar la salida. Intenta nuevamente.'
-      );
+      alert(err.response?.data?.error || 'No se pudo eliminar el registro.');
     } finally {
       setEliminando(false);
     }
   };
 
   return (
-    <div className="app-layout">
-      {/* Encabezado Principal */}
-      <header className="hero-header">
-        <div className="contenedor hero-contenido">
-          <div className="hero-texto">
-            <span className="hero-tag">🌊 Transporte Fluvial Amazónico · Iquitos</span>
-            <h1>LanchaYa Iquitos</h1>
-            <p>
-              Consulta horarios, puertos de embarque, precios y cupos de lanchas, rápidos y
-              deslizadores hacia Nauta, Requena, Yurimaguas, Pucallpa, Santa Rosa y toda la
-              cuenca amazónica.
-            </p>
+    <div className="site-wrapper">
+      {/* Barra de navegación superior fija y traslúcida (Apple frosted-glass) */}
+      <header className="site-nav">
+        <div className="site-nav__inner">
+          <div className="site-brand">
+            <span className="site-brand__symbol">
+              <IconShip size={18} />
+            </span>
+            <span className="site-brand__title">LanchaYa</span>
+            <span className="site-brand__region">Iquitos</span>
           </div>
-          <div className="hero-accion">
+
+          <div className="site-nav__actions">
             <button
               type="button"
-              className="btn-publicar"
+              className="apple-btn apple-btn--primary apple-btn--sm"
               onClick={handleAbrirNuevo}
             >
-              ➕ Publicar Salida
+              <IconPlus size={14} />
+              <span>Nueva salida</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Contenido Principal */}
-      <main className="contenedor contenido-principal">
-        {mensajeExito && (
-          <div className="toast-exito" role="status">
-            ✅ {mensajeExito}
+      {/* Hero conciso: Título de categoría según taste-skill (sin rodeos publicitarios) */}
+      <section className="hero-section">
+        <div className="site-container">
+          <div className="hero-text-block">
+            <p className="hero-eyebrow">Cuenca Amazónica · Loreto, Perú</p>
+            <h1 className="hero-title">
+              Salidas fluviales diarias desde los puertos de Iquitos.
+            </h1>
+            <p className="hero-fact">
+              Horarios, tarifas y cupos confirmados para lanchas y rápidos en Puerto Productores, Henry, Masusa y Bellavista Nanay.
+            </p>
           </div>
-        )}
+        </div>
+      </section>
 
+      {/* Notificación flotante sutil */}
+      {toast && (
+        <div className="apple-toast" role="status">
+          <span className="toast-dot" />
+          <span>{toast}</span>
+        </div>
+      )}
+
+      {/* Cuerpo principal con filtros y listado */}
+      <main className="site-container main-content">
         <Filtros
           filtros={filtros}
           destinos={destinos}
@@ -190,121 +192,104 @@ export default function App() {
           totalResultados={salidas.length}
         />
 
-        {/* Leyenda de disponibilidad de cupos */}
-        <div className="leyenda-cupos" aria-label="Leyenda de colores de cupos">
-          <span className="leyenda-titulo">Semáforo de cupos:</span>
-          <span className="leyenda-item">
-            <span className="dot dot-verde" /> +20 disponibles
-          </span>
-          <span className="leyenda-item">
-            <span className="dot dot-amarillo" /> 8 a 20 disponibles
-          </span>
-          <span className="leyenda-item">
-            <span className="dot dot-rojo" /> Últimos cupos (&lt;8)
-          </span>
-        </div>
-
-        {/* Estado 1: Cargando */}
+        {/* 1. Estado de carga */}
         {cargando && (
-          <div className="estado-panel" role="status">
-            <div className="spinner" aria-hidden="true" />
-            <h3>Consultando salidas fluviales en los puertos...</h3>
-            <p>Obteniendo programación actualizada desde Iquitos</p>
+          <div className="apple-status-box" role="status">
+            <div className="apple-spinner" />
+            <p className="status-text">Actualizando programación fluvial...</p>
           </div>
         )}
 
-        {/* Estado 2: Error de conexión */}
+        {/* 2. Error de conexión */}
         {!cargando && errorConexion && (
-          <div className="estado-panel estado-error" role="alert">
-            <span className="estado-icono" aria-hidden="true">📡</span>
-            <h3>Error de conexión con el servidor</h3>
-            <p>{errorConexion}</p>
+          <div className="apple-status-box apple-status-box--error" role="alert">
+            <h2 className="status-title">Sin comunicación con el servidor</h2>
+            <p className="status-desc">{errorConexion}</p>
             <button
               type="button"
-              className="btn-primario"
+              className="apple-btn apple-btn--secondary"
               onClick={() => {
                 cargarDestinos();
                 cargarSalidas();
               }}
             >
-              🔄 Reintentar conexión
+              Reintentar conexión
             </button>
           </div>
         )}
 
-        {/* Estado 3: Lista vacía */}
+        {/* 3. Lista vacía */}
         {!cargando && !errorConexion && salidas.length === 0 && (
-          <div className="estado-panel estado-vacio">
-            <span className="estado-icono" aria-hidden="true">🛶</span>
-            <h3>No se encontraron salidas con estos filtros</h3>
-            <p>
-              Prueba cambiando el destino, la fecha o limpiando los filtros de búsqueda, o
-              registra una nueva salida fluvial.
+          <div className="apple-status-box">
+            <h2 className="status-title">No hay salidas para este criterio</h2>
+            <p className="status-desc">
+              Ninguna embarcación coincide con los filtros aplicados. Puedes restablecer los criterios o registrar una nueva salida.
             </p>
-            <div className="estado-vacio__botones">
+            <div className="status-actions">
               <button
                 type="button"
-                className="btn-secundario"
+                className="apple-btn apple-btn--ghost"
                 onClick={handleLimpiarFiltros}
               >
-                Limpiar filtros
+                Limpiar búsqueda
               </button>
               <button
                 type="button"
-                className="btn-primario"
+                className="apple-btn apple-btn--secondary"
                 onClick={handleAbrirNuevo}
               >
-                ➕ Registrar salida
+                Publicar salida
               </button>
             </div>
           </div>
         )}
 
-        {/* Listado de tarjetas */}
+        {/* 4. Grid de tarjetas */}
         {!cargando && !errorConexion && salidas.length > 0 && (
-          <section className="salidas-grid" aria-label="Listado de salidas fluviales">
+          <section className="boat-grid" aria-label="Programación de salidas fluviales">
             {salidas.map((salida) => (
               <SalidaCard
                 key={salida.id}
                 salida={salida}
                 onEditar={handleAbrirEditar}
-                onEliminar={handleSolicitarEliminar}
+                onEliminar={setSalidaAEliminar}
               />
             ))}
           </section>
         )}
       </main>
 
-      {/* Modal de Formulario (Crear / Editar) */}
+      {/* Modal Formulario */}
       {mostrarFormulario && (
         <SalidaForm
           salidaEditar={salidaEnEdicion}
           onGuardar={handleGuardarSalida}
-          onCancelar={handleCerrarFormulario}
-          enviando={enviandoFormulario}
+          onCancelar={handleCerrarForm}
+          enviando={enviandoForm}
         />
       )}
 
-      {/* Modal de Confirmación para Eliminar */}
+      {/* Confirmación de eliminación */}
       {salidaAEliminar && (
-        <div
-          className="modal-overlay"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="eliminar-titulo"
-        >
-          <div className="modal-card modal-confirmacion">
-            <h2 id="eliminar-titulo">⚠️ Confirmar eliminación</h2>
-            <p>
-              ¿Estás seguro de que deseas eliminar la salida de{' '}
-              <strong>{salidaAEliminar.empresa}</strong> ({salidaAEliminar.embarcacion}) con
-              destino a <strong>{salidaAEliminar.destino}</strong>?
+        <div className="sheet-backdrop" role="presentation">
+          <div
+            className="sheet-modal sheet-modal--narrow"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirm-delete-title"
+          >
+            <div className="sheet-headline">
+              <span className="sheet-eyebrow sheet-eyebrow--danger">Acción irreversible</span>
+              <h2 id="confirm-delete-title">¿Eliminar esta salida?</h2>
+            </div>
+            <p className="sheet-note">
+              Se dará de baja la salida de <strong>{salidaAEliminar.empresa}</strong> hacia{' '}
+              <strong>{salidaAEliminar.destino}</strong> programada en el sistema.
             </p>
-            <p className="confirmacion-nota">Esta acción no se puede deshacer.</p>
-            <div className="form-acciones">
+            <footer className="sheet-actions">
               <button
                 type="button"
-                className="btn-secundario"
+                className="apple-btn apple-btn--ghost"
                 onClick={() => setSalidaAEliminar(null)}
                 disabled={eliminando}
               >
@@ -312,27 +297,29 @@ export default function App() {
               </button>
               <button
                 type="button"
-                className="btn-peligro"
+                className="apple-btn apple-btn--destructive"
                 onClick={handleConfirmarEliminar}
                 disabled={eliminando}
               >
-                {eliminando ? 'Eliminando...' : 'Sí, eliminar salida'}
+                {eliminando ? 'Eliminando...' : 'Eliminar salida'}
               </button>
-            </div>
+            </footer>
           </div>
         </div>
       )}
 
-      {/* Pie de página */}
-      <footer className="app-footer">
-        <div className="contenedor">
-          <p>
-            <strong>LanchaYa Iquitos</strong> · Información centralizada de puertos Henry,
-            Masusa, Productores y Bellavista Nanay.
-          </p>
+      {/* Pie de página sobrio y tipográfico */}
+      <footer className="site-footer">
+        <div className="site-container site-footer__inner">
+          <div className="footer-meta">
+            <span className="footer-title">LanchaYa Iquitos</span>
+            <span className="footer-sub">Información fluvial abierta · Loreto</span>
+          </div>
+          <div className="footer-ports">
+            <span>Puertos monitoreados: Productores · Henry · Masusa · Bellavista Nanay</span>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
-

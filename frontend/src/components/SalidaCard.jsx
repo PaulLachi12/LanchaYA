@@ -1,26 +1,24 @@
 import React from 'react';
+import { IconAnchor, IconArrowRight, IconCalendar, IconClock, IconEdit, IconTrash } from './Icons';
 
-const ETIQUETAS_TIPO = {
-  lancha: { texto: 'Lancha', icono: '🚢', clase: 'badge-lancha' },
-  rapido: { texto: 'Rápido', icono: '🚤', clase: 'badge-rapido' },
-  deslizador: { texto: 'Deslizador', icono: '⚡', clase: 'badge-deslizador' }
+const TIPO_FORMATO = {
+  lancha: { nombre: 'Lancha', tag: 'Motonave' },
+  rapido: { nombre: 'Rápido', tag: 'Desembarque rápido' },
+  deslizador: { nombre: 'Deslizador', tag: 'Expreso' }
 };
 
-function formatearFechaHora(isoString) {
+function formatFecha(isoString) {
   if (!isoString) return { fecha: '—', hora: '—' };
-  const fechaObj = new Date(isoString);
-  if (Number.isNaN(fechaObj.getTime())) {
-    return { fecha: isoString, hora: '' };
-  }
+  const d = new Date(isoString);
+  if (Number.isNaN(d.getTime())) return { fecha: isoString, hora: '' };
 
-  const fecha = fechaObj.toLocaleDateString('es-PE', {
+  const fecha = d.toLocaleDateString('es-PE', {
     weekday: 'short',
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric'
+    day: 'numeric',
+    month: 'short'
   });
 
-  const hora = fechaObj.toLocaleTimeString('es-PE', {
+  const hora = d.toLocaleTimeString('es-PE', {
     hour: '2-digit',
     minute: '2-digit',
     hour12: true
@@ -29,125 +27,122 @@ function formatearFechaHora(isoString) {
   return { fecha, hora };
 }
 
-function obtenerEstadoCupos(cupos) {
-  const num = Number(cupos) || 0;
-  if (num > 20) {
+function getCuposTone(cupos) {
+  const n = Number(cupos) || 0;
+  if (n > 20) {
     return {
-      clase: 'cupos-verde',
-      etiqueta: `${num} cupos disponibles`,
-      estado: 'Alta disponibilidad'
+      dotClass: 'dot-positive',
+      label: `${n} cupos`,
+      sub: 'Disponibilidad alta'
     };
   }
-  if (num >= 8) {
+  if (n >= 8) {
     return {
-      clase: 'cupos-amarillo',
-      etiqueta: `${num} cupos disponibles`,
-      estado: 'Pocos cupos'
+      dotClass: 'dot-medium',
+      label: `${n} cupos`,
+      sub: 'Pocos cupos'
     };
   }
   return {
-    clase: 'cupos-rojo',
-    etiqueta: num > 0 ? `¡Últimos ${num} cupos!` : 'Sin cupos',
-    estado: 'Crítico'
+    dotClass: 'dot-low',
+    label: n > 0 ? `${n} cupos restantes` : 'Agotado',
+    sub: 'Últimas plazas'
   };
 }
 
 export default function SalidaCard({ salida, onEditar, onEliminar }) {
-  const infoTipo = ETIQUETAS_TIPO[salida.tipo] || {
-    texto: salida.tipo,
-    icono: '⛴️',
-    clase: 'badge-lancha'
-  };
-  const { fecha, hora } = formatearFechaHora(salida.fechaHora);
-  const infoCupos = obtenerEstadoCupos(salida.cupos);
+  const tipoInfo = TIPO_FORMATO[salida.tipo] || { nombre: salida.tipo, tag: 'Servicio fluvial' };
+  const { fecha, hora } = formatFecha(salida.fechaHora);
+  const cuposInfo = getCuposTone(salida.cupos);
 
   return (
-    <article className="salida-card">
-      <div className="salida-card__header">
-        <span className={`tipo-badge ${infoTipo.clase}`}>
-          <span aria-hidden="true">{infoTipo.icono}</span> {infoTipo.texto}
-        </span>
-        <div className="salida-card__precio">
-          <span className="moneda">S/</span>
-          <span className="monto">{Number(salida.precio).toFixed(2)}</span>
+    <article className="boat-card" tabIndex={0}>
+      {/* Cabecera: Tipo y Precio */}
+      <header className="boat-card__top">
+        <div className="boat-card__meta">
+          <span className="boat-badge">{tipoInfo.nombre}</span>
+          <span className="boat-card__embarcacion">{salida.embarcacion || 'Embarcación fluvial'}</span>
+        </div>
+        <div className="boat-price">
+          <span className="boat-price__currency">S/</span>
+          <span className="boat-price__value">{Number(salida.precio).toFixed(2)}</span>
+        </div>
+      </header>
+
+      {/* Trayecto: Origen a Destino */}
+      <div className="boat-journey">
+        <div className="journey-stop journey-stop--origin">
+          <span className="journey-label">Salida de Iquitos</span>
+          <strong className="journey-name">{salida.puerto}</strong>
+        </div>
+        
+        <div className="journey-connector" aria-hidden="true">
+          <div className="journey-line"></div>
+          <IconArrowRight size={14} className="journey-arrow" />
+        </div>
+
+        <div className="journey-stop journey-stop--dest">
+          <span className="journey-label">Destino</span>
+          <strong className="journey-name">{salida.destino}</strong>
         </div>
       </div>
 
-      <div className="salida-card__ruta">
-        <div className="ruta-origen">
-          <span className="ruta-label">ORIGEN (IQUITOS)</span>
-          <strong className="ruta-puerto">⚓ {salida.puerto}</strong>
+      {/* Datos clave de navegación */}
+      <dl className="boat-specs">
+        <div className="boat-spec">
+          <dt className="spec-label">
+            <IconCalendar size={13} /> Fecha
+          </dt>
+          <dd className="spec-val">{fecha}</dd>
         </div>
-        <div className="ruta-flecha" aria-hidden="true">
-          <span>→</span>
+
+        <div className="boat-spec">
+          <dt className="spec-label">
+            <IconClock size={13} /> Hora
+          </dt>
+          <dd className="spec-val">{hora}</dd>
         </div>
-        <div className="ruta-destino">
-          <span className="ruta-label">DESTINO</span>
-          <strong className="ruta-ciudad">📍 {salida.destino}</strong>
+
+        <div className="boat-spec">
+          <dt className="spec-label">Travesía</dt>
+          <dd className="spec-val">{salida.duracionHoras ? `${salida.duracionHoras} h est.` : '—'}</dd>
         </div>
+      </dl>
+
+      {/* Operador de la lancha */}
+      <div className="boat-operator">
+        <span className="operator-label">Operador registrado</span>
+        <span className="operator-name">{salida.empresa}</span>
       </div>
 
-      <div className="salida-card__empresa">
-        <div>
-          <span className="detalle-label">Empresa</span>
-          <p className="empresa-nombre">{salida.empresa}</p>
-        </div>
-        <div>
-          <span className="detalle-label">Embarcación</span>
-          <p className="embarcacion-nombre">🛳️ {salida.embarcacion || 'No especificada'}</p>
-        </div>
-      </div>
-
-      <div className="salida-card__horario">
-        <div className="horario-item">
-          <span className="horario-icono" aria-hidden="true">📅</span>
-          <div>
-            <span className="detalle-label">Fecha de salida</span>
-            <strong>{fecha}</strong>
-          </div>
-        </div>
-        <div className="horario-item">
-          <span className="horario-icono" aria-hidden="true">⏰</span>
-          <div>
-            <span className="detalle-label">Hora</span>
-            <strong>{hora}</strong>
-          </div>
-        </div>
-        <div className="horario-item">
-          <span className="horario-icono" aria-hidden="true">⏳</span>
-          <div>
-            <span className="detalle-label">Duración est.</span>
-            <strong>{salida.duracionHoras || '—'} h</strong>
-          </div>
-        </div>
-      </div>
-
-      <div className="salida-card__footer">
-        <div className={`cupos-indicador ${infoCupos.clase}`} title={infoCupos.estado}>
-          <span className="cupos-dot" />
-          <span>{infoCupos.etiqueta}</span>
+      {/* Footer de la tarjeta con disponibilidad y acciones */}
+      <footer className="boat-card__footer">
+        <div className="capacity-pill" title={cuposInfo.sub}>
+          <span className={`status-indicator ${cuposInfo.dotClass}`} />
+          <span className="capacity-text">{cuposInfo.label}</span>
         </div>
 
-        <div className="salida-card__acciones">
+        <div className="card-actions">
           <button
             type="button"
-            className="btn-accion btn-editar"
+            className="action-btn action-btn--subtle"
             onClick={() => onEditar(salida)}
-            title="Editar esta salida"
+            aria-label={`Editar salida hacia ${salida.destino}`}
           >
-            ✏️ Editar
+            <IconEdit size={13} />
+            <span>Editar</span>
           </button>
           <button
             type="button"
-            className="btn-accion btn-eliminar"
+            className="action-btn action-btn--destructive"
             onClick={() => onEliminar(salida)}
-            title="Eliminar esta salida"
+            aria-label={`Eliminar salida de ${salida.empresa}`}
           >
-            🗑️ Eliminar
+            <IconTrash size={13} />
+            <span>Eliminar</span>
           </button>
         </div>
-      </div>
+      </footer>
     </article>
   );
 }
-
