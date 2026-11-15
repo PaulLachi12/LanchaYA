@@ -1,50 +1,67 @@
-# 🚤 LanchaYa Iquitos — Plataforma Full Stack de Salidas Fluviales
+# LanchaYa Iquitos — Sistema de Programación y Reserva Fluvial
 
-Aplicación web Full Stack construida con **Node.js + Express** (Backend API REST) y **React 18 + Vite** (Frontend) para centralizar, consultar, filtrar, registrar, editar y eliminar salidas de transporte fluvial desde los puertos de **Iquitos** (Productores, Henry, Masusa, Bellavista Nanay) hacia destinos de la cuenca amazónica (Nauta, Requena, Yurimaguas, Pucallpa, Santa Rosa, Caballococha, Contamana, Pebas, Mazán).
-
----
-
-## 👥 Integrantes
-
-- **Alumno(s):** Leo *(Completar apellidos para la entrega)*
+Aplicación web Full Stack desarrollada con Node.js 20 y Express 4 en el backend, y React 18 con Vite en el frontend. El sistema centraliza la programación de salidas fluviales, el directorio de empresas operadoras y la reserva de cupos desde los puertos de Iquitos (Productores, Henry, Masusa y Bellavista Nanay) hacia los principales puertos de la cuenca amazónica (Nauta, Requena, Yurimaguas, Pucallpa, Santa Rosa, Caballococha, Contamana, Pebas y Mazán).
 
 ---
 
-## 📁 Estructura del Proyecto
+## Integrantes
+
+- **Autor:** Paul Brad Lachi Arroyo
+
+---
+
+## Estructura del Proyecto
 
 ```text
 lanchaya/
 ├── backend/
 │   ├── src/
-│   │   ├── index.js                         # Arranque del servidor Express (puerto 3000)
-│   │   ├── routes/salidas.js                # Definición de los 6 endpoints REST
-│   │   ├── controllers/salidas.controller.js# Lógica CRUD, filtros y validaciones
-│   │   └── data/salidas.json                # Persistencia JSON (12 registros semilla)
+│   │   ├── index.js                           # Arranque del servidor Express (puerto 3000), logger y manejo de errores
+│   │   ├── validators.js                      # Validaciones de esquema (Salidas, Empresas, Reservas y Estados)
+│   │   ├── utils/storage.js                   # Persistencia en archivos JSON configurable mediante DATA_PATH
+│   │   ├── routes/
+│   │   │   ├── salidas.js                     # Endpoints de salidas, estados, destinos y estadísticas
+│   │   │   ├── empresas.js                    # Endpoints CRUD de empresas fluviales
+│   │   │   └── reservas.js                    # Endpoints de consulta por código y cancelación de reservas
+│   │   ├── controllers/
+│   │   │   ├── salidas.controller.js          # Controlador de salidas, filtros, ordenamiento, paginación y métricas
+│   │   │   ├── empresas.controller.js         # Controlador de empresas con validación HTTP 409 de salidas futuras
+│   │   │   └── reservas.controller.js         # Controlador de reservas con código corto LY-XXXXX y devolución de cupos
+│   │   └── data/
+│   │       ├── salidas.json                   # Datos semilla de salidas programadas
+│   │       ├── empresas.json                  # Datos semilla de empresas fluviales con RUC de 11 dígitos
+│   │       └── reservas.json                  # Datos semilla de reservas activas
+│   ├── .env                                   # Variables de entorno (PORT=3000, DATA_PATH)
 │   └── package.json
 ├── frontend/
 │   ├── src/
-│   │   ├── App.jsx                          # Vista principal, estados y modales
+│   │   ├── App.jsx                            # Contenedor principal, navegación, paginación, tema y persistencia local
 │   │   ├── components/
-│   │   │   ├── SalidaCard.jsx               # Tarjeta de salida con semáforo de cupos
-│   │   │   ├── Filtros.jsx                  # Filtros por destino, fecha, tipo y búsqueda
-│   │   │   └── SalidaForm.jsx               # Formulario validado de creación y edición
-│   │   ├── services/api.js                  # Cliente Axios para consumo de la API REST
-│   │   ├── main.jsx
-│   │   └── index.css                        # Diseño responsive mobile-first
+│   │   │   ├── SalidaCard.jsx                 # Ficha de salida con indicador de estado, ocupación y acciones
+│   │   │   ├── Filtros.jsx                    # Barra de filtrado por destino, fecha, precio, orden y rango horario
+│   │   │   ├── SalidaForm.jsx                 # Formulario modal validado con selección de empresa operadora
+│   │   │   ├── SalidaDetalle.jsx              # Vista detallada de salida, cuenta regresiva, enlace WhatsApp y reserva
+│   │   │   ├── EmpresasView.jsx               # Directorio y gestión de empresas fluviales
+│   │   │   ├── ReservaConsulta.jsx            # Módulo de consulta y anulación de reservas por código
+│   │   │   └── PanelEstadisticas.jsx          # Panel de indicadores operativos y gráficos comparativos
+│   │   ├── services/api.js                    # Cliente HTTP Axios conectado a VITE_API_URL
+│   │   └── index.css                          # Sistema de diseño tipográfico, adaptable y con soporte de modo oscuro
+│   ├── .env                                   # Configuración de entorno (VITE_API_URL=http://localhost:3000/api)
 │   └── package.json
+├── thunder-collection_LanchaYa.json           # Colección exportada para pruebas en Thunder Client / Postman
 └── README.md
 ```
 
 ---
 
-## 🚀 Instrucciones de Instalación y Ejecución
+## Instrucciones de Instalación y Ejecución
 
-### Prerrequisitos
-- Tener instalado **Node.js 18 o 20+**.
+### Requisitos previos
+- Node.js 18 o 20+ instalado en el sistema.
 
-### 1. Iniciar el Backend (API REST en puerto `3000`)
+### 1. Ejecución del Backend (API REST en el puerto `3000`)
 
-Abre una terminal y ejecuta:
+En una terminal, ejecutar los siguientes comandos:
 
 ```bash
 cd backend
@@ -52,13 +69,11 @@ npm install
 npm run dev
 ```
 
-El servidor quedará corriendo en: **`http://localhost:3000`**
+El servidor quedará disponible en `http://localhost:3000`.
 
----
+### 2. Ejecución del Frontend (Aplicación React en el puerto `5173`)
 
-### 2. Iniciar el Frontend (React + Vite en puerto `5173`)
-
-Abre una **segunda terminal** y ejecuta:
+En una segunda terminal, ejecutar los siguientes comandos:
 
 ```bash
 cd frontend
@@ -66,53 +81,48 @@ npm install
 npm run dev
 ```
 
-Abre en tu navegador: **`http://localhost:5173`**
+La interfaz web estará disponible en `http://localhost:5173`.
 
 ---
 
-## 🔌 Endpoints de la API REST (Para pruebas en Thunder Client / Postman)
+## Especificación de la API REST
 
+### 1. Salidas y Destinos
 | Método | Ruta | Descripción | Respuesta |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/salidas` | Lista salidas ordenadas por fecha más próxima. Acepta `?destino=`, `?fecha=`, `?tipo=` y `?busqueda=` | `200 OK` + arreglo |
-| `GET` | `/api/salidas/:id` | Obtiene el detalle de una salida por su ID | `200 OK` o `404 Not Found` |
-| `POST` | `/api/salidas` | Registra una nueva salida validando los campos | `201 Created` + objeto creado |
-| `PUT` | `/api/salidas/:id` | Actualiza una salida existente | `200 OK` o `404 Not Found` |
-| `DELETE` | `/api/salidas/:id` | Elimina una salida existente | `204 No Content` o `404 Not Found` |
-| `GET` | `/api/destinos` | Devuelve la lista de destinos únicos sin repetir | `200 OK` + arreglo |
+| `GET` | `/api/salidas` | Lista las salidas registradas. Admite los parámetros `?destino=`, `?fecha=`, `?tipo=`, `?q=`, `?precioMin=`, `?precioMax=`, `?orden=fecha\|precio\|duracion&dir=asc\|desc`, `?rango=hoy\|48h` y `?page=1&limit=6` | `200 OK` |
+| `GET` | `/api/salidas/:id` | Obtiene el detalle de una salida por su identificador | `200 OK` / `404 Not Found` |
+| `POST` | `/api/salidas` | Registra una nueva salida verificando campos obligatorios y fecha futura | `201 Created` / `400 Bad Request` |
+| `PUT` | `/api/salidas/:id` | Actualiza los datos de una salida existente | `200 OK` / `400` / `404` |
+| `PATCH` | `/api/salidas/:id/estado` | Actualiza el estado operativo (`programada`, `abordando`, `zarpó`, `cancelada`) | `200 OK` / `400` / `404` |
+| `DELETE` | `/api/salidas/:id` | Elimina una salida del registro | `204 No Content` / `404` |
+| `GET` | `/api/destinos` | Devuelve el listado alfabético de destinos sin duplicados | `200 OK` |
 
-### Ejemplo de JSON para `POST http://localhost:3000/api/salidas`
+### 2. Empresas Fluviales
+| Método | Ruta | Descripción | Respuesta |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/empresas` | Lista las empresas operadoras con el total de salidas asociadas | `200 OK` |
+| `POST` | `/api/empresas` | Registra una empresa validando razón social, RUC de 11 dígitos, teléfono y puerto base | `201 Created` / `400` |
+| `PUT` | `/api/empresas/:id` | Actualiza la información de una empresa | `200 OK` / `400` / `404` |
+| `DELETE` | `/api/empresas/:id` | Elimina una empresa. Devuelve `409 Conflict` si mantiene salidas futuras programadas | `204` / `404` / `409 Conflict` |
+| `GET` | `/api/empresas/:id/salidas` | Lista todas las salidas asociadas a una empresa | `200 OK` / `404` |
 
-```json
-{
-  "empresa": "Expreso Amazonas",
-  "embarcacion": "Reina del Oriente",
-  "tipo": "rapido",
-  "destino": "Nauta",
-  "puerto": "Puerto Productores",
-  "fechaHora": "2026-11-12T07:30",
-  "duracionHoras": 2,
-  "precio": 25,
-  "cupos": 32
-}
-```
-
-### Reglas de Validación (Backend y Frontend)
-- `empresa`, `destino`, `puerto` y `fechaHora` son obligatorios.
-- `precio` debe ser un número mayor que `0`.
-- `tipo` solo acepta: `lancha`, `rapido`, `deslizador`.
-- `fechaHora` no puede estar en el pasado al registrar una salida nueva.
-- En caso de error de validación, el backend responde con código **`400 Bad Request`** y un mensaje claro en JSON.
+### 3. Reservas de Cupos y Estadísticas
+| Método | Ruta | Descripción | Respuesta |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/salidas/:id/reservas` | Registra una reserva (nombre, DNI de 8 dígitos, teléfono y cantidad). Descuenta los cupos disponibles y emite un código único (`LY-4F7K2`). Devuelve `409 Conflict` si no hay cupos suficientes o si la salida no admite reservas | `201 Created` / `400` / `409 Conflict` |
+| `GET` | `/api/salidas/:id/reservas` | Lista los pasajeros con reserva en una salida | `200 OK` |
+| `GET` | `/api/reservas/:codigo` | Consulta el detalle de una reserva mediante su código corto | `200 OK` / `404` |
+| `DELETE` | `/api/reservas/:id` | Anula una reserva y restituye los cupos a la salida correspondiente | `204 No Content` / `404` |
+| `GET` | `/api/estadisticas` | Devuelve totales por destino, por tipo de embarcación, cupos reservados y tarifa promedio por ruta | `200 OK` |
 
 ---
 
-## ⭐ Funcionalidades y Retos Opcionales Incluidos (+2 Puntos Extra)
+## Alcance Técnico Implementado
 
-1. **Indicador de cupos disponibles con semáforo de color:**
-   - 🟢 **Verde:** Más de 20 cupos disponibles.
-   - 🟡 **Amarillo:** Entre 8 y 20 cupos disponibles.
-   - 🔴 **Rojo:** Menos de 8 cupos disponibles (`¡Últimos cupos!`).
-2. **Búsqueda por texto en tiempo real:** Permite buscar por nombre de `empresa` o nombre de `embarcación` además de los filtros de destino, fecha y tipo.
-3. **12 registros semilla realistas** en `backend/src/data/salidas.json` (los 4 base + 8 adicionales de rutas reales de Loreto).
-4. **Diseño 100% Responsive Mobile-First:** Pensado para pasajeros que consultan desde el celular en los puertos de Iquitos.
-
+1. **Gestión de empresas fluviales:** Operaciones CRUD completas, validación estricta de RUC (11 dígitos), restricción de integridad referencial (`409 Conflict`) ante salidas futuras y vinculación mediante selector en el formulario de salidas.
+2. **Sistema de reservas sin pago:** Control de inventario de cupos en tiempo real, generación de localizador alfanumérico (`LY-XXXXX`), consulta pública por código y restitución automática de plazas tras cancelación.
+3. **Control de estados operativos:** Transiciones de estado (`programada`, `abordando`, `zarpó`, `cancelada`) mediante peticiones `PATCH`, bloqueando reservas en embarcaciones que ya zarparon o fueron canceladas.
+4. **Búsqueda, filtrado, ordenamiento y paginación:** Búsqueda textual (`?q=`), filtrado por intervalo de tarifa (`?precioMin=&precioMax=`), ordenamiento multicriterio (`?orden=&dir=`), filtros rápidos por ventana de tiempo (salidas del día y próximas 48 horas) y paginación de resultados (`?page=1&limit=6`).
+5. **Ficha de detalle y experiencia de uso:** Temporizador de cuenta regresiva hacia la hora de zarpe, indicador porcentual de ocupación, enlace directo para compartir itinerario por WhatsApp, notificaciones de estado, persistencia de preferencias en `localStorage` y tema oscuro.
+6. **Arquitectura de backend:** Separación modular de rutas, controladores y validadores (`validators.js`), registro de actividad HTTP con tiempos de respuesta, estructura de error estandarizada `{ "error": true, "mensaje": "..." }`, configuración por variables de entorno y colección de pruebas adjunta en el repositorio.

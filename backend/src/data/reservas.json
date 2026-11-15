@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "salidaId": 1,
+    "codigo": "LY-4F7K2",
+    "nombre": "Carlos Pinedo",
+    "dni": "45891234",
+    "telefono": "965812345",
+    "cantidad": 4,
+    "fechaReserva": "2026-11-15T08:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "salidaId": 2,
+    "codigo": "LY-9M2X8",
+    "nombre": "María Ruiz",
+    "dni": "71234567",
+    "telefono": "965765432",
+    "cantidad": 5,
+    "fechaReserva": "2026-11-15T08:30:00.000Z"
+  },
+  {
+    "id": 3,
+    "salidaId": 3,
+    "codigo": "LY-7B3N1",
+    "nombre": "Jorge Arévalo",
+    "dni": "42198765",
+    "telefono": "965911223",
+    "cantidad": 2,
+    "fechaReserva": "2026-11-15T09:00:00.000Z"
+  }
+]

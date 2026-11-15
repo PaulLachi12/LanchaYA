@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "razonSocial": "Transportes Río Itaya",
+    "ruc": "20451234561",
+    "telefono": "965112233",
+    "puertoBase": "Puerto Productores"
+  },
+  {
+    "id": 2,
+    "razonSocial": "Fluvial Amazonas",
+    "ruc": "20562345672",
+    "telefono": "965223344",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 3,
+    "razonSocial": "Expreso Marañón",
+    "ruc": "20603456783",
+    "telefono": "965334455",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 4,
+    "razonSocial": "Trifrontera Express",
+    "ruc": "20494567894",
+    "telefono": "965445566",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 5,
+    "razonSocial": "Rápidos Selva Dorada",
+    "ruc": "20515678905",
+    "telefono": "965556677",
+    "puertoBase": "Puerto Masusa"
+  },
+  {
+    "id": 6,
+    "razonSocial": "Naviera Ucayali",
+    "ruc": "20536789016",
+    "telefono": "965667788",
+    "puertoBase": "Puerto Masusa"
+  },
+  {
+    "id": 7,
+    "razonSocial": "Expreso Nanay",
+    "ruc": "20487890127",
+    "telefono": "965778899",
+    "puertoBase": "Puerto Bellavista Nanay"
+  },
+  {
+    "id": 8,
+    "razonSocial": "Transportes Loreto VIP",
+    "ruc": "20608901238",
+    "telefono": "965889900",
+    "puertoBase": "Puerto Productores"
+  },
+  {
+    "id": 9,
+    "razonSocial": "Fluvial San Pablo",
+    "ruc": "20529012349",
+    "telefono": "965990011",
+    "puertoBase": "Puerto Masusa"
+  },
+  {
+    "id": 10,
+    "razonSocial": "Inversiones Turísticas Tapiche",
+    "ruc": "20610123450",
+    "telefono": "965102030",
+    "puertoBase": "Puerto Productores"
+  },
+  {
+    "id": 11,
+    "razonSocial": "Motonaves Contamana",
+    "ruc": "20471234501",
+    "telefono": "965203040",
+    "puertoBase": "Puerto Henry"
+  },
+  {
+    "id": 12,
+    "razonSocial": "Expreso El Dorado",
+    "ruc": "20582345612",
+    "telefono": "965304050",
+    "puertoBase": "Puerto Productores"
+  }
+]

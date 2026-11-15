@@ -1,55 +1,46 @@
-const fs = require('fs');
-const path = require('path');
+const {
+  leerSalidas,
+  guardarSalidas,
+  leerEmpresas,
+  leerReservas
+} = require('../utils/storage');
+const {
+  validarDatosSalida,
+  validarEstadoSalida
+} = require('../validators');
 
-const DATA_PATH = path.join(__dirname, '../data/salidas.json');
-const TIPOS_VALIDOS = ['lancha', 'rapido', 'deslizador'];
-
-function leerSalidas() {
-  const contenido = fs.readFileSync(DATA_PATH, 'utf-8');
-  return JSON.parse(contenido);
-}
-
-function guardarSalidas(salidas) {
-  fs.writeFileSync(DATA_PATH, JSON.stringify(salidas, null, 2), 'utf-8');
-}
-
-function validarDatosSalida(datos, esCreacion = true) {
-  const { empresa, destino, puerto, fechaHora, precio, tipo } = datos;
-
-  if (
-    !empresa || String(empresa).trim() === '' ||
-    !destino || String(destino).trim() === '' ||
-    !puerto || String(puerto).trim() === '' ||
-    !fechaHora || String(fechaHora).trim() === ''
-  ) {
-    return 'Los campos empresa, destino, puerto y fechaHora son obligatorios.';
-  }
-
-  const precioNum = Number(precio);
-  if (precio === undefined || precio === null || precio === '' || Number.isNaN(precioNum) || precioNum <= 0) {
-    return 'El precio debe ser un número mayor que 0.';
-  }
-
-  if (!tipo || !TIPOS_VALIDOS.includes(String(tipo).toLowerCase())) {
-    return 'El tipo de embarcación solo acepta: lancha, rapido o deslizador.';
-  }
-
-  const fechaObj = new Date(fechaHora);
-  if (Number.isNaN(fechaObj.getTime())) {
-    return 'El formato de fechaHora no es válido (debe ser ISO 8601, ej. 2026-11-09T06:30).';
-  }
-
-  if (esCreacion && fechaObj < new Date()) {
-    return 'La fecha y hora de salida (fechaHora) no puede estar en el pasado al registrar.';
-  }
-
-  return null;
+function normalizarSalida(s) {
+  return {
+    ...s,
+    cuposTotales: s.cuposTotales !== undefined ? Number(s.cuposTotales) : Math.max(Number(s.cupos) || 20, 20),
+    estado: s.estado || 'programada'
+  };
 }
 
 const obtenerSalidas = (req, res, next) => {
   try {
-    const { destino, fecha, tipo, busqueda } = req.query;
-    let salidas = leerSalidas();
+    const {
+      destino,
+      fecha,
+      tipo,
+      busqueda,
+      q,
+      precioMin,
+      precioMax,
+      orden,
+      dir,
+      rango,
+      empresaId,
+      page,
+      limit
+    } = req.query;
+
+    let salidas = leerSalidas().map(normalizarSalida);
+
+    if (empresaId && String(empresaId).trim() !== '') {
+      const empIdNum = Number(empresaId);
+      salidas = salidas.filter((s) => Number(s.empresaId) === empIdNum);
+    }
 
     if (destino && destino.trim() !== '') {
       const destinoNorm = destino.trim().toLowerCase();
@@ -66,17 +57,89 @@ const obtenerSalidas = (req, res, next) => {
       salidas = salidas.filter((s) => s.tipo.toLowerCase() === tipoNorm);
     }
 
-    if (busqueda && busqueda.trim() !== '') {
-      const q = busqueda.trim().toLowerCase();
+    const textoBusqueda = (q !== undefined ? q : busqueda) || '';
+    if (textoBusqueda.trim() !== '') {
+      const term = textoBusqueda.trim().toLowerCase();
       salidas = salidas.filter(
         (s) =>
-          (s.empresa && s.empresa.toLowerCase().includes(q)) ||
-          (s.embarcacion && s.embarcacion.toLowerCase().includes(q))
+          (s.empresa && s.empresa.toLowerCase().includes(term)) ||
+          (s.embarcacion && s.embarcacion.toLowerCase().includes(term)) ||
+          (s.destino && s.destino.toLowerCase().includes(term)) ||
+          (s.puerto && s.puerto.toLowerCase().includes(term))
       );
     }
 
-    // Ordenar por fecha más próxima
-    salidas.sort((a, b) => new Date(a.fechaHora) - new Date(b.fechaHora));
+    if (precioMin !== undefined && String(precioMin).trim() !== '') {
+      const min = Number(precioMin);
+      if (!Number.isNaN(min)) {
+        salidas = salidas.filter((s) => Number(s.precio) >= min);
+      }
+    }
+
+    if (precioMax !== undefined && String(precioMax).trim() !== '') {
+      const max = Number(precioMax);
+      if (!Number.isNaN(max)) {
+        salidas = salidas.filter((s) => Number(s.precio) <= max);
+      }
+    }
+
+    if (rango === 'hoy') {
+      const ahora = new Date();
+      const yyyy = ahora.getFullYear();
+      const mm = String(ahora.getMonth() + 1).padStart(2, '0');
+      const dd = String(ahora.getDate()).padStart(2, '0');
+      const prefijoHoy = `${yyyy}-${mm}-${dd}`;
+      salidas = salidas.filter((s) => String(s.fechaHora).startsWith(prefijoHoy));
+    } else if (rango === '48h') {
+      const ahora = new Date();
+      const limite48 = new Date(ahora.getTime() + 48 * 60 * 60 * 1000);
+      salidas = salidas.filter((s) => {
+        const f = new Date(s.fechaHora);
+        return f >= ahora && f <= limite48;
+      });
+    }
+
+    // Ordenamiento: ?orden=fecha|precio|duracion & dir=asc|desc
+    const campoOrden = (orden || 'fecha').toLowerCase();
+    const direccion = (dir || 'asc').toLowerCase() === 'desc' ? -1 : 1;
+
+    salidas.sort((a, b) => {
+      if (campoOrden === 'precio') {
+        return (Number(a.precio) - Number(b.precio)) * direccion;
+      }
+      if (campoOrden === 'duracion' || campoOrden === 'duracionhoras') {
+        return ((Number(a.duracionHoras) || 0) - (Number(b.duracionHoras) || 0)) * direccion;
+      }
+      return (new Date(a.fechaHora) - new Date(b.fechaHora)) * direccion;
+    });
+
+    const total = salidas.length;
+
+    // Paginación: si se envía page o limit, aplicamos slice y exponemos cabeceras X-Total-Count
+    if (page !== undefined || limit !== undefined) {
+      const pageNum = Math.max(1, Number(page) || 1);
+      const limitNum = Math.max(1, Number(limit) || 6);
+      const totalPages = Math.max(1, Math.ceil(total / limitNum));
+      const startIndex = (pageNum - 1) * limitNum;
+      const items = salidas.slice(startIndex, startIndex + limitNum);
+
+      res.set('X-Total-Count', String(total));
+      res.set('X-Total-Pages', String(totalPages));
+      res.set('X-Current-Page', String(pageNum));
+      res.set('Access-Control-Expose-Headers', 'X-Total-Count, X-Total-Pages, X-Current-Page');
+
+      if (req.query.envelope === 'true') {
+        return res.status(200).json({
+          data: items,
+          total,
+          page: pageNum,
+          limit: limitNum,
+          totalPages
+        });
+      }
+
+      return res.status(200).json(items);
+    }
 
     res.status(200).json(salidas);
   } catch (error) {
@@ -92,12 +155,12 @@ const obtenerSalidaPorId = (req, res, next) => {
 
     if (!salida) {
       return res.status(404).json({
-        error: `No se encontró la salida con id ${req.params.id}.`,
+        error: true,
         mensaje: `No se encontró la salida con id ${req.params.id}.`
       });
     }
 
-    res.status(200).json(salida);
+    res.status(200).json(normalizarSalida(salida));
   } catch (error) {
     next(error);
   }
@@ -105,28 +168,61 @@ const obtenerSalidaPorId = (req, res, next) => {
 
 const crearSalida = (req, res, next) => {
   try {
-    const errorValidacion = validarDatosSalida(req.body, true);
+    const empresas = leerEmpresas();
+    const body = { ...req.body };
+
+    // Si envía empresaId pero no nombre de empresa, autocompletar desde empresas
+    if (body.empresaId && (!body.empresa || String(body.empresa).trim() === '')) {
+      const emp = empresas.find((e) => e.id === Number(body.empresaId));
+      if (emp) {
+        body.empresa = emp.razonSocial;
+        if (!body.puerto) body.puerto = emp.puertoBase;
+      }
+    }
+
+    // Si envía nombre de empresa pero no empresaId, buscar coincidencia
+    if (!body.empresaId && body.empresa) {
+      const emp = empresas.find(
+        (e) => e.razonSocial.toLowerCase() === String(body.empresa).trim().toLowerCase()
+      );
+      if (emp) {
+        body.empresaId = emp.id;
+      }
+    }
+
+    const errorValidacion = validarDatosSalida(body, true);
     if (errorValidacion) {
       return res.status(400).json({
-        error: errorValidacion,
+        error: true,
         mensaje: errorValidacion
       });
     }
 
     const salidas = leerSalidas();
     const maxId = salidas.reduce((max, s) => (s.id > max ? s.id : max), 0);
+    const cuposIniciales = body.cupos !== undefined && body.cupos !== '' ? Number(body.cupos) : 30;
+    const cuposTotales =
+      body.cuposTotales !== undefined && body.cuposTotales !== ''
+        ? Number(body.cuposTotales)
+        : cuposIniciales;
 
     const nuevaSalida = {
       id: maxId + 1,
-      empresa: String(req.body.empresa).trim(),
-      embarcacion: req.body.embarcacion ? String(req.body.embarcacion).trim() : 'Sin nombre',
-      tipo: String(req.body.tipo).toLowerCase().trim(),
-      destino: String(req.body.destino).trim(),
-      puerto: String(req.body.puerto).trim(),
-      fechaHora: String(req.body.fechaHora).trim(),
-      duracionHoras: req.body.duracionHoras !== undefined && req.body.duracionHoras !== '' ? Number(req.body.duracionHoras) : 1,
-      precio: Number(req.body.precio),
-      cupos: req.body.cupos !== undefined && req.body.cupos !== '' ? Number(req.body.cupos) : 20
+      empresaId: body.empresaId ? Number(body.empresaId) : null,
+      empresa: String(body.empresa).trim(),
+      embarcacion: body.embarcacion ? String(body.embarcacion).trim() : 'Embarcación fluvial',
+      tipo: String(body.tipo).toLowerCase().trim(),
+      destino: String(body.destino).trim(),
+      puerto: String(body.puerto).trim(),
+      fechaHora: String(body.fechaHora).trim(),
+      duracionHoras:
+        body.duracionHoras !== undefined && body.duracionHoras !== ''
+          ? Number(body.duracionHoras)
+          : 2,
+      precio: Number(body.precio),
+      cupos: cuposIniciales,
+      cuposTotales: Math.max(cuposTotales, cuposIniciales),
+      estado: body.estado ? String(body.estado).toLowerCase().trim() : 'programada'
     };
 
     salidas.push(nuevaSalida);
@@ -146,41 +242,110 @@ const actualizarSalida = (req, res, next) => {
 
     if (indice === -1) {
       return res.status(404).json({
-        error: `No se encontró la salida con id ${req.params.id}.`,
+        error: true,
         mensaje: `No se encontró la salida con id ${req.params.id}.`
       });
     }
 
+    const empresas = leerEmpresas();
+    const body = { ...req.body };
+
+    if (body.empresaId) {
+      const emp = empresas.find((e) => e.id === Number(body.empresaId));
+      if (emp && !body.empresa) {
+        body.empresa = emp.razonSocial;
+      }
+    }
+
     const datosFusionados = {
       ...salidas[indice],
-      ...req.body
+      ...body
     };
 
     const errorValidacion = validarDatosSalida(datosFusionados, false);
     if (errorValidacion) {
       return res.status(400).json({
-        error: errorValidacion,
+        error: true,
         mensaje: errorValidacion
       });
     }
 
+    const nuevoCupos =
+      datosFusionados.cupos !== undefined && datosFusionados.cupos !== ''
+        ? Number(datosFusionados.cupos)
+        : salidas[indice].cupos;
+
+    const prevTotales = salidas[indice].cuposTotales || salidas[indice].cupos || 30;
+    const nuevoTotales =
+      datosFusionados.cuposTotales !== undefined && datosFusionados.cuposTotales !== ''
+        ? Number(datosFusionados.cuposTotales)
+        : Math.max(prevTotales, nuevoCupos);
+
     const salidaActualizada = {
       id,
+      empresaId:
+        datosFusionados.empresaId !== undefined
+          ? Number(datosFusionados.empresaId) || null
+          : salidas[indice].empresaId || null,
       empresa: String(datosFusionados.empresa).trim(),
-      embarcacion: datosFusionados.embarcacion ? String(datosFusionados.embarcacion).trim() : 'Sin nombre',
+      embarcacion: datosFusionados.embarcacion
+        ? String(datosFusionados.embarcacion).trim()
+        : 'Embarcación fluvial',
       tipo: String(datosFusionados.tipo).toLowerCase().trim(),
       destino: String(datosFusionados.destino).trim(),
       puerto: String(datosFusionados.puerto).trim(),
       fechaHora: String(datosFusionados.fechaHora).trim(),
-      duracionHoras: datosFusionados.duracionHoras !== undefined && datosFusionados.duracionHoras !== '' ? Number(datosFusionados.duracionHoras) : salidas[indice].duracionHoras,
+      duracionHoras:
+        datosFusionados.duracionHoras !== undefined && datosFusionados.duracionHoras !== ''
+          ? Number(datosFusionados.duracionHoras)
+          : salidas[indice].duracionHoras,
       precio: Number(datosFusionados.precio),
-      cupos: datosFusionados.cupos !== undefined && datosFusionados.cupos !== '' ? Number(datosFusionados.cupos) : salidas[indice].cupos
+      cupos: nuevoCupos,
+      cuposTotales: Math.max(nuevoTotales, nuevoCupos),
+      estado: datosFusionados.estado
+        ? String(datosFusionados.estado).toLowerCase().trim()
+        : salidas[indice].estado || 'programada'
     };
 
     salidas[indice] = salidaActualizada;
     guardarSalidas(salidas);
 
     res.status(200).json(salidaActualizada);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const cambiarEstadoSalida = (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    const { estado } = req.body;
+
+    const errorEstado = validarEstadoSalida(estado);
+    if (errorEstado) {
+      return res.status(400).json({
+        error: true,
+        mensaje: errorEstado
+      });
+    }
+
+    const salidas = leerSalidas();
+    const indice = salidas.findIndex((s) => s.id === id);
+
+    if (indice === -1) {
+      return res.status(404).json({
+        error: true,
+        mensaje: `No se encontró la salida con id ${req.params.id}.`
+      });
+    }
+
+    salidas[indice] = {
+      ...normalizarSalida(salidas[indice]),
+      estado: String(estado).toLowerCase().trim()
+    };
+
+    guardarSalidas(salidas);
+    res.status(200).json(salidas[indice]);
   } catch (error) {
     next(error);
   }
@@ -194,7 +359,7 @@ const eliminarSalida = (req, res, next) => {
 
     if (indice === -1) {
       return res.status(404).json({
-        error: `No se encontró la salida con id ${req.params.id}.`,
+        error: true,
         mensaje: `No se encontró la salida con id ${req.params.id}.`
       });
     }
@@ -211,11 +376,108 @@ const eliminarSalida = (req, res, next) => {
 const obtenerDestinos = (req, res, next) => {
   try {
     const salidas = leerSalidas();
-    const destinosUnicos = [...new Set(salidas.map((s) => s.destino.trim()).filter(Boolean))].sort((a, b) =>
-      a.localeCompare(b, 'es')
+    const destinosUnicos = [...new Set(salidas.map((s) => s.destino.trim()).filter(Boolean))].sort(
+      (a, b) => a.localeCompare(b, 'es')
     );
 
     res.status(200).json(destinosUnicos);
+  } catch (error) {
+    next(error);
+  }
+};
+
+const obtenerEstadisticas = (req, res, next) => {
+  try {
+    const salidas = leerSalidas().map(normalizarSalida);
+    const reservas = leerReservas();
+
+    const salidasPorDestinoMap = {};
+    const preciosPorDestinoMap = {};
+    const salidasPorTipo = {
+      rapido: 0,
+      lancha: 0,
+      deslizador: 0
+    };
+    const salidasPorEstado = {
+      programada: 0,
+      abordando: 0,
+      zarpó: 0,
+      cancelada: 0
+    };
+
+    let cuposDisponiblesTotales = 0;
+    let capacidadTotal = 0;
+
+    salidas.forEach((s) => {
+      const dest = s.destino || 'Otro';
+      salidasPorDestinoMap[dest] = (salidasPorDestinoMap[dest] || 0) + 1;
+
+      if (!preciosPorDestinoMap[dest]) {
+        preciosPorDestinoMap[dest] = { suma: 0, count: 0 };
+      }
+      preciosPorDestinoMap[dest].suma += Number(s.precio) || 0;
+      preciosPorDestinoMap[dest].count += 1;
+
+      const t = (s.tipo || '').toLowerCase();
+      if (salidasPorTipo[t] !== undefined) {
+        salidasPorTipo[t] += 1;
+      } else {
+        salidasPorTipo[t] = 1;
+      }
+
+      const est = s.estado || 'programada';
+      salidasPorEstado[est] = (salidasPorEstado[est] || 0) + 1;
+
+      const disp = Number(s.cupos) || 0;
+      const tot = Math.max(Number(s.cuposTotales) || disp, disp);
+      cuposDisponiblesTotales += disp;
+      capacidadTotal += tot;
+    });
+
+    const totalCuposReservadosEnReservas = reservas.reduce(
+      (acc, r) => acc + (Number(r.cantidad) || 0),
+      0
+    );
+    const cuposOcupadosDiferencia = Math.max(0, capacidadTotal - cuposDisponiblesTotales);
+    const cuposReservados = Math.max(totalCuposReservadosEnReservas, cuposOcupadosDiferencia);
+
+    const porDestino = Object.keys(salidasPorDestinoMap)
+      .map((destino) => ({
+        destino,
+        totalSalidas: salidasPorDestinoMap[destino],
+        precioPromedio: Number(
+          (preciosPorDestinoMap[destino].suma / preciosPorDestinoMap[destino].count).toFixed(2)
+        )
+      }))
+      .sort((a, b) => b.totalSalidas - a.totalSalidas);
+
+    const precioPromedioPorDestino = {};
+    porDestino.forEach((item) => {
+      precioPromedioPorDestino[item.destino] = item.precioPromedio;
+    });
+
+    const precioGeneralPromedio =
+      salidas.length > 0
+        ? Number(
+            (
+              salidas.reduce((acc, s) => acc + (Number(s.precio) || 0), 0) / salidas.length
+            ).toFixed(2)
+          )
+        : 0;
+
+    res.status(200).json({
+      totalSalidas: salidas.length,
+      totalReservas: reservas.length,
+      cuposReservados,
+      cuposDisponiblesTotales,
+      capacidadTotal,
+      precioGeneralPromedio,
+      salidasPorDestino: salidasPorDestinoMap,
+      precioPromedioPorDestino,
+      porDestino,
+      salidasPorTipo,
+      salidasPorEstado
+    });
   } catch (error) {
     next(error);
   }
@@ -226,7 +488,8 @@ module.exports = {
   obtenerSalidaPorId,
   crearSalida,
   actualizarSalida,
+  cambiarEstadoSalida,
   eliminarSalida,
-  obtenerDestinos
+  obtenerDestinos,
+  obtenerEstadisticas
 };
-

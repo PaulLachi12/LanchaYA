@@ -22,6 +22,7 @@ const DESTINOS_SUGERIDOS = [
 ];
 
 const ESTADO_VACIO = {
+  empresaId: '',
   empresa: '',
   embarcacion: '',
   tipo: 'rapido',
@@ -30,7 +31,8 @@ const ESTADO_VACIO = {
   fechaHora: '',
   duracionHoras: '',
   precio: '',
-  cupos: ''
+  cupos: '',
+  estado: 'programada'
 };
 
 function formatParaInputDateTime(isoStr) {
@@ -38,7 +40,13 @@ function formatParaInputDateTime(isoStr) {
   return String(isoStr).slice(0, 16);
 }
 
-export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, enviando }) {
+export default function SalidaForm({
+  salidaEditar,
+  empresas = [],
+  onGuardar,
+  onCancelar,
+  enviando
+}) {
   const [formData, setFormData] = useState(ESTADO_VACIO);
   const [errores, setErrores] = useState({});
   const [errorServidor, setErrorServidor] = useState('');
@@ -48,6 +56,7 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
   useEffect(() => {
     if (salidaEditar) {
       setFormData({
+        empresaId: salidaEditar.empresaId ? String(salidaEditar.empresaId) : '',
         empresa: salidaEditar.empresa || '',
         embarcacion: salidaEditar.embarcacion || '',
         tipo: salidaEditar.tipo || 'rapido',
@@ -56,7 +65,8 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
         fechaHora: formatParaInputDateTime(salidaEditar.fechaHora),
         duracionHoras: salidaEditar.duracionHoras ?? '',
         precio: salidaEditar.precio ?? '',
-        cupos: salidaEditar.cupos ?? ''
+        cupos: salidaEditar.cupos ?? '',
+        estado: salidaEditar.estado || 'programada'
       });
     } else {
       const proximoDia = new Date();
@@ -65,16 +75,42 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
       const tzOffset = proximoDia.getTimezoneOffset() * 60000;
       const isoLocal = new Date(proximoDia - tzOffset).toISOString().slice(0, 16);
 
+      const primeraEmpresa = empresas[0] || null;
+
       setFormData({
         ...ESTADO_VACIO,
+        empresaId: primeraEmpresa ? String(primeraEmpresa.id) : '',
+        empresa: primeraEmpresa ? primeraEmpresa.razonSocial : '',
+        puerto: primeraEmpresa ? primeraEmpresa.puertoBase : 'Puerto Productores',
         fechaHora: isoLocal,
         duracionHoras: '2',
-        cupos: '30'
+        cupos: '30',
+        estado: 'programada'
       });
     }
     setErrores({});
     setErrorServidor('');
-  }, [salidaEditar]);
+  }, [salidaEditar, empresas]);
+
+  const handleSelectEmpresa = (e) => {
+    const val = e.target.value;
+    if (val === 'otra') {
+      setFormData((prev) => ({ ...prev, empresaId: '', empresa: '' }));
+      return;
+    }
+    const emp = empresas.find((item) => String(item.id) === val);
+    if (emp) {
+      setFormData((prev) => ({
+        ...prev,
+        empresaId: String(emp.id),
+        empresa: emp.razonSocial,
+        puerto: emp.puertoBase || prev.puerto
+      }));
+      if (errores.empresa) {
+        setErrores((prev) => ({ ...prev, empresa: '' }));
+      }
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -91,7 +127,7 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
     const errs = {};
 
     if (!formData.empresa.trim()) {
-      errs.empresa = 'Escribe el nombre de la empresa';
+      errs.empresa = 'Selecciona o escribe la empresa fluvial';
     }
     if (!formData.destino.trim()) {
       errs.destino = 'Indica el destino';
@@ -106,7 +142,7 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
       if (Number.isNaN(fecha.getTime())) {
         errs.fechaHora = 'Fecha no válida';
       } else if (!esEdicion && fecha < new Date()) {
-        errs.fechaHora = 'La fecha no puede ser anterior a hoy';
+        errs.fechaHora = 'La fecha no puede estar en el pasado al registrar';
       }
     }
 
@@ -139,6 +175,7 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
 
     try {
       await onGuardar({
+        empresaId: formData.empresaId ? Number(formData.empresaId) : null,
         empresa: formData.empresa.trim(),
         embarcacion: formData.embarcacion.trim() || 'Embarcación fluvial',
         tipo: formData.tipo,
@@ -147,15 +184,16 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
         fechaHora: formData.fechaHora,
         duracionHoras: formData.duracionHoras !== '' ? Number(formData.duracionHoras) : 2,
         precio: Number(formData.precio),
-        cupos: formData.cupos !== '' ? Number(formData.cupos) : 30
+        cupos: formData.cupos !== '' ? Number(formData.cupos) : 30,
+        estado: formData.estado || 'programada'
       });
     } catch (err) {
       const msg =
-        err.response?.data?.error ||
         err.response?.data?.mensaje ||
+        err.response?.data?.error ||
         err.message ||
         'No se pudo guardar la salida';
-      setErrorServidor(msg);
+      setErrorServidor(String(msg));
     }
   };
 
@@ -193,21 +231,42 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
 
         <form onSubmit={handleSubmit} className="apple-form" noValidate>
           <div className="form-sections">
-            {/* Bloque 1: Operador y Embarcación */}
+            {/* Bloque 1: Operador (Select de Empresas) y Embarcación */}
             <fieldset className="form-group">
               <legend className="form-group-title">Operador y nave</legend>
               <div className="fields-row">
                 <div className="field-item">
-                  <label htmlFor="empresa" className="field-label">Empresa fluvial</label>
-                  <input
-                    id="empresa"
-                    name="empresa"
-                    type="text"
-                    placeholder="Ej. Transportes Río Itaya"
-                    value={formData.empresa}
-                    onChange={handleChange}
-                    className={`apple-input ${errores.empresa ? 'is-invalid' : ''}`}
-                  />
+                  <label htmlFor="select-empresa" className="field-label">
+                    Empresa fluvial registrada
+                  </label>
+                  {empresas.length > 0 ? (
+                    <select
+                      id="select-empresa"
+                      value={formData.empresaId || 'otra'}
+                      onChange={handleSelectEmpresa}
+                      className={`apple-select ${errores.empresa ? 'is-invalid' : ''}`}
+                    >
+                      {empresas.map((emp) => (
+                        <option key={emp.id} value={String(emp.id)}>
+                          {emp.razonSocial} (RUC: {emp.ruc})
+                        </option>
+                      ))}
+                      <option value="otra">— Otra empresa manual —</option>
+                    </select>
+                  ) : null}
+
+                  {(empresas.length === 0 || !formData.empresaId) && (
+                    <input
+                      id="empresa"
+                      name="empresa"
+                      type="text"
+                      placeholder="Nombre de la empresa fluvial"
+                      value={formData.empresa}
+                      onChange={handleChange}
+                      className={`apple-input ${errores.empresa ? 'is-invalid' : ''}`}
+                      style={{ marginTop: empresas.length > 0 ? '6px' : '0' }}
+                    />
+                  )}
                   {errores.empresa && <span className="field-error">{errores.empresa}</span>}
                 </div>
 
@@ -225,28 +284,46 @@ export default function SalidaForm({ salidaEditar, onGuardar, onCancelar, envian
                 </div>
               </div>
 
-              <div className="field-item field-item--full">
-                <label htmlFor="tipo" className="field-label">Categoría de servicio</label>
-                <div className="radio-segment">
-                  {[
-                    { val: 'rapido', label: 'Rápido' },
-                    { val: 'lancha', label: 'Lancha' },
-                    { val: 'deslizador', label: 'Deslizador' }
-                  ].map((item) => (
-                    <label
-                      key={item.val}
-                      className={`radio-segment__pill ${formData.tipo === item.val ? 'is-selected' : ''}`}
-                    >
-                      <input
-                        type="radio"
-                        name="tipo"
-                        value={item.val}
-                        checked={formData.tipo === item.val}
-                        onChange={handleChange}
-                      />
-                      <span>{item.label}</span>
-                    </label>
-                  ))}
+              <div className="fields-row" style={{ marginTop: '12px' }}>
+                <div className="field-item">
+                  <label className="field-label">Categoría de servicio</label>
+                  <div className="radio-segment">
+                    {[
+                      { val: 'rapido', label: 'Rápido' },
+                      { val: 'lancha', label: 'Lancha' },
+                      { val: 'deslizador', label: 'Deslizador' }
+                    ].map((item) => (
+                      <label
+                        key={item.val}
+                        className={`radio-segment__pill ${formData.tipo === item.val ? 'is-selected' : ''}`}
+                      >
+                        <input
+                          type="radio"
+                          name="tipo"
+                          value={item.val}
+                          checked={formData.tipo === item.val}
+                          onChange={handleChange}
+                        />
+                        <span>{item.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="field-item">
+                  <label htmlFor="estado" className="field-label">Estado operativo</label>
+                  <select
+                    id="estado"
+                    name="estado"
+                    value={formData.estado}
+                    onChange={handleChange}
+                    className="apple-select"
+                  >
+                    <option value="programada">Programada</option>
+                    <option value="abordando">Abordando</option>
+                    <option value="zarpó">Zarpó</option>
+                    <option value="cancelada">Cancelada</option>
+                  </select>
                 </div>
               </div>
             </fieldset>

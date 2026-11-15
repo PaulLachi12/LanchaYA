@@ -1,0 +1,151 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "LanchaYa Iquitos - API REST Completa",
+  "dateExported": "2026-11-15T14:45:00.000Z",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req-salidas-list",
+      "name": "1. Listar Salidas (con filtros, orden y paginación)",
+      "url": "http://localhost:3000/api/salidas?destino=Nauta&orden=precio&dir=asc&page=1&limit=6",
+      "method": "GET",
+      "sortNum": 10000,
+      "headers": []
+    },
+    {
+      "_id": "req-salidas-detail",
+      "name": "2. Detalle de Salida por ID",
+      "url": "http://localhost:3000/api/salidas/1",
+      "method": "GET",
+      "sortNum": 20000,
+      "headers": []
+    },
+    {
+      "_id": "req-salidas-create",
+      "name": "3. Registrar Nueva Salida",
+      "url": "http://localhost:3000/api/salidas",
+      "method": "POST",
+      "sortNum": 30000,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"empresaId\": 1,\n  \"empresa\": \"Transportes Río Itaya\",\n  \"embarcacion\": \"Reina del Amazonas\",\n  \"tipo\": \"rapido\",\n  \"destino\": \"Nauta\",\n  \"puerto\": \"Puerto Productores\",\n  \"fechaHora\": \"2026-11-20T06:30\",\n  \"duracionHoras\": 2,\n  \"precio\": 25,\n  \"cupos\": 35\n}"
+      }
+    },
+    {
+      "_id": "req-salidas-update",
+      "name": "4. Actualizar Salida",
+      "url": "http://localhost:3000/api/salidas/1",
+      "method": "PUT",
+      "sortNum": 40000,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"precio\": 22,\n  \"cupos\": 28\n}"
+      }
+    },
+    {
+      "_id": "req-salidas-estado",
+      "name": "5. Cambiar Estado de Salida (PATCH)",
+      "url": "http://localhost:3000/api/salidas/1/estado",
+      "method": "PATCH",
+      "sortNum": 50000,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"estado\": \"abordando\"\n}"
+      }
+    },
+    {
+      "_id": "req-salidas-delete",
+      "name": "6. Eliminar Salida",
+      "url": "http://localhost:3000/api/salidas/12",
+      "method": "DELETE",
+      "sortNum": 60000,
+      "headers": []
+    },
+    {
+      "_id": "req-destinos",
+      "name": "7. Listar Destinos Únicos",
+      "url": "http://localhost:3000/api/destinos",
+      "method": "GET",
+      "sortNum": 70000,
+      "headers": []
+    },
+    {
+      "_id": "req-empresas-list",
+      "name": "8. Listar Empresas Fluviales",
+      "url": "http://localhost:3000/api/empresas",
+      "method": "GET",
+      "sortNum": 80000,
+      "headers": []
+    },
+    {
+      "_id": "req-empresas-create",
+      "name": "9. Registrar Empresa Fluvial (RUC 11 dígitos)",
+      "url": "http://localhost:3000/api/empresas",
+      "method": "POST",
+      "sortNum": 90000,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"razonSocial\": \"Expreso Río Napo S.A.C.\",\n  \"ruc\": \"20609988771\",\n  \"telefono\": \"965443322\",\n  \"puertoBase\": \"Puerto Productores\"\n}"
+      }
+    },
+    {
+      "_id": "req-empresas-salidas",
+      "name": "10. Listar Salidas de una Empresa",
+      "url": "http://localhost:3000/api/empresas/1/salidas",
+      "method": "GET",
+      "sortNum": 100000,
+      "headers": []
+    },
+    {
+      "_id": "req-reservas-create",
+      "name": "11. Crear Reserva de Cupos",
+      "url": "http://localhost:3000/api/salidas/1/reservas",
+      "method": "POST",
+      "sortNum": 110000,
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"nombre\": \"Luis Ramírez\",\n  \"dni\": \"74125896\",\n  \"telefono\": \"965123789\",\n  \"cantidad\": 2\n}"
+      }
+    },
+    {
+      "_id": "req-reservas-codigo",
+      "name": "12. Consultar Reserva por Código",
+      "url": "http://localhost:3000/api/reservas/LY-4F7K2",
+      "method": "GET",
+      "sortNum": 120000,
+      "headers": []
+    },
+    {
+      "_id": "req-reservas-delete",
+      "name": "13. Cancelar Reserva (devuelve cupos)",
+      "url": "http://localhost:3000/api/reservas/1",
+      "method": "DELETE",
+      "sortNum": 130000,
+      "headers": []
+    },
+    {
+      "_id": "req-estadisticas",
+      "name": "14. Panel de Estadísticas",
+      "url": "http://localhost:3000/api/estadisticas",
+      "method": "GET",
+      "sortNum": 140000,
+      "headers": []
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "lanchaya-backend",
-  "version": "1.0.0",
-  "description": "API REST para LanchaYa Iquitos - Gestión de salidas fluviales",
+  "version": "2.0.0",
+  "description": "API REST para LanchaYa Iquitos - Gestión de salidas fluviales, empresas y reservas",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
@@ -9,10 +9,10 @@
   },
   "dependencies": {
     "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
     "express": "^4.21.1"
   },
   "devDependencies": {
     "nodemon": "^3.1.7"
   }
 }
-
