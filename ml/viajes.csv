@@ -1,0 +1,451 @@
+origen,destino,tipo_embarcacion,sentido,temporada,distancia_km,duracion_horas
+Puerto Henry,Contamana,rapido,surcada,vaciante,846,24.87
+Puerto Productores,Nauta,deslizador,surcada,creciente,103,3.97
+Puerto Henry,Contamana,deslizador,surcada,vaciante,849,34.66
+Puerto Masusa,Pebas,deslizador,bajada,vaciante,290,9.81
+Nauta,Puerto Masusa,rapido,bajada,vaciante,95,2.89
+Santa Rosa,Puerto Masusa,rapido,surcada,vaciante,476,13.83
+Nauta,Puerto Productores,rapido,bajada,vaciante,96,2.77
+Caballococha,Puerto Henry,rapido,surcada,vaciante,425,14.51
+Puerto Henry,Contamana,deslizador,surcada,creciente,851,34.5
+Puerto Productores,Mazán,rapido,bajada,vaciante,65,2.55
+Pebas,Puerto Henry,deslizador,surcada,creciente,294,13.09
+Puerto Henry,Contamana,rapido,surcada,vaciante,848,25.59
+Puerto Bellavista Nanay,Pebas,deslizador,bajada,vaciante,287,9.46
+Nauta,Puerto Bellavista Nanay,rapido,bajada,creciente,101,2.84
+Pucallpa,Puerto Productores,lancha,bajada,vaciante,996,53.73
+Puerto Masusa,Yurimaguas,deslizador,surcada,creciente,752,28.54
+Nauta,Puerto Henry,lancha,bajada,vaciante,96,6.6
+Contamana,Puerto Masusa,deslizador,bajada,creciente,853,24.4
+Puerto Masusa,Santa Rosa,lancha,bajada,creciente,476,27.91
+Caballococha,Puerto Henry,rapido,surcada,creciente,416,12.5
+Puerto Henry,Nauta,deslizador,surcada,creciente,102,4.79
+Pucallpa,Puerto Henry,deslizador,bajada,creciente,1001,29.53
+Puerto Bellavista Nanay,Santa Rosa,deslizador,bajada,vaciante,478,16.3
+Contamana,Puerto Productores,deslizador,bajada,creciente,845,25.55
+Yurimaguas,Puerto Productores,lancha,bajada,vaciante,749,41.23
+Requena,Puerto Henry,lancha,bajada,vaciante,191,11.0
+Puerto Masusa,Requena,rapido,surcada,vaciante,192,6.51
+Contamana,Puerto Bellavista Nanay,deslizador,bajada,creciente,846,24.91
+Puerto Henry,Yurimaguas,rapido,surcada,vaciante,749,20.29
+Nauta,Puerto Productores,lancha,bajada,creciente,103,6.22
+Puerto Henry,Caballococha,lancha,bajada,creciente,422,21.84
+Nauta,Puerto Masusa,rapido,bajada,vaciante,102,3.37
+Puerto Henry,Yurimaguas,deslizador,surcada,vaciante,748,33.8
+Pucallpa,Puerto Productores,lancha,bajada,creciente,1003,48.59
+Santa Rosa,Puerto Productores,deslizador,surcada,creciente,476,18.03
+Yurimaguas,Puerto Productores,rapido,bajada,creciente,751,17.4
+Puerto Masusa,Contamana,deslizador,surcada,vaciante,850,34.78
+Puerto Productores,Contamana,rapido,surcada,vaciante,854,29.31
+Santa Rosa,Puerto Henry,lancha,surcada,creciente,477,49.04
+Caballococha,Puerto Bellavista Nanay,rapido,surcada,creciente,419,12.64
+Contamana,Puerto Masusa,lancha,bajada,creciente,846,43.7
+Puerto Masusa,Requena,rapido,surcada,creciente,188,6.18
+Puerto Bellavista Nanay,Mazán,rapido,bajada,vaciante,65,2.28
+Puerto Masusa,Yurimaguas,rapido,surcada,creciente,752,25.07
+Puerto Productores,Contamana,deslizador,surcada,creciente,847,30.37
+Puerto Productores,Contamana,rapido,surcada,creciente,845,25.72
+Puerto Productores,Caballococha,rapido,bajada,creciente,423,11.33
+Contamana,Puerto Henry,rapido,bajada,creciente,847,19.84
+Caballococha,Puerto Bellavista Nanay,rapido,surcada,vaciante,418,13.25
+Puerto Henry,Nauta,lancha,surcada,vaciante,102,10.42
+Puerto Henry,Yurimaguas,lancha,surcada,creciente,748,62.26
+Nauta,Puerto Bellavista Nanay,lancha,bajada,vaciante,103,6.95
+Yurimaguas,Puerto Henry,rapido,bajada,vaciante,749,22.55
+Puerto Productores,Yurimaguas,lancha,surcada,vaciante,754,62.18
+Requena,Puerto Productores,rapido,bajada,vaciante,193,5.14
+Mazán,Puerto Productores,rapido,surcada,vaciante,70,2.17
+Contamana,Puerto Masusa,deslizador,bajada,creciente,855,23.99
+Yurimaguas,Puerto Bellavista Nanay,rapido,bajada,vaciante,747,21.17
+Puerto Masusa,Contamana,rapido,surcada,creciente,851,27.71
+Yurimaguas,Puerto Bellavista Nanay,deslizador,bajada,creciente,747,20.22
+Contamana,Puerto Productores,rapido,bajada,vaciante,848,22.33
+Requena,Puerto Bellavista Nanay,rapido,bajada,creciente,186,4.67
+Puerto Bellavista Nanay,Pucallpa,lancha,surcada,creciente,998,93.78
+Puerto Bellavista Nanay,Caballococha,lancha,bajada,creciente,423,23.7
+Puerto Bellavista Nanay,Pucallpa,deslizador,surcada,creciente,1002,36.88
+Contamana,Puerto Bellavista Nanay,lancha,bajada,vaciante,853,39.13
+Puerto Bellavista Nanay,Pucallpa,rapido,surcada,vaciante,998,32.66
+Puerto Masusa,Pebas,deslizador,bajada,creciente,289,8.47
+Puerto Henry,Yurimaguas,rapido,surcada,creciente,751,22.9
+Puerto Bellavista Nanay,Nauta,deslizador,surcada,vaciante,101,3.97
+Puerto Bellavista Nanay,Pucallpa,lancha,surcada,creciente,1000,85.27
+Puerto Bellavista Nanay,Caballococha,lancha,bajada,creciente,421,23.09
+Pucallpa,Puerto Henry,rapido,bajada,vaciante,997,29.67
+Caballococha,Puerto Productores,deslizador,surcada,creciente,417,17.29
+Puerto Bellavista Nanay,Caballococha,rapido,bajada,vaciante,422,10.91
+Pucallpa,Puerto Masusa,lancha,bajada,vaciante,1002,63.51
+Nauta,Puerto Henry,deslizador,bajada,vaciante,105,3.91
+Puerto Henry,Yurimaguas,lancha,surcada,creciente,755,66.52
+Requena,Puerto Masusa,lancha,bajada,vaciante,187,9.63
+Puerto Masusa,Mazán,lancha,bajada,creciente,65,3.65
+Santa Rosa,Puerto Bellavista Nanay,deslizador,surcada,vaciante,478,21.88
+Contamana,Puerto Productores,rapido,bajada,vaciante,854,24.43
+Puerto Masusa,Pebas,rapido,bajada,vaciante,295,7.57
+Pebas,Puerto Bellavista Nanay,rapido,surcada,vaciante,291,10.81
+Puerto Bellavista Nanay,Requena,deslizador,surcada,vaciante,194,8.06
+Caballococha,Puerto Henry,rapido,surcada,vaciante,424,15.92
+Contamana,Puerto Bellavista Nanay,rapido,bajada,creciente,847,19.44
+Yurimaguas,Puerto Productores,rapido,bajada,vaciante,748,20.4
+Nauta,Puerto Henry,lancha,bajada,vaciante,105,6.66
+Puerto Henry,Nauta,rapido,surcada,vaciante,104,3.35
+Yurimaguas,Puerto Bellavista Nanay,deslizador,bajada,vaciante,753,23.58
+Puerto Henry,Yurimaguas,rapido,surcada,creciente,753,26.73
+Santa Rosa,Puerto Henry,deslizador,surcada,creciente,479,19.35
+Puerto Henry,Pucallpa,rapido,surcada,creciente,1000,25.53
+Puerto Masusa,Requena,rapido,surcada,creciente,185,5.51
+Requena,Puerto Productores,lancha,bajada,vaciante,194,11.25
+Yurimaguas,Puerto Henry,deslizador,bajada,vaciante,749,27.14
+Puerto Productores,Pebas,deslizador,bajada,creciente,294,8.8
+Santa Rosa,Puerto Productores,rapido,surcada,creciente,481,13.83
+Puerto Bellavista Nanay,Requena,deslizador,surcada,vaciante,194,7.51
+Santa Rosa,Puerto Productores,rapido,surcada,creciente,478,14.7
+Puerto Henry,Nauta,rapido,surcada,creciente,102,3.44
+Puerto Henry,Mazán,deslizador,bajada,creciente,69,2.38
+Puerto Bellavista Nanay,Mazán,lancha,bajada,creciente,68,3.95
+Puerto Productores,Contamana,lancha,surcada,creciente,849,65.67
+Santa Rosa,Puerto Masusa,deslizador,surcada,vaciante,479,18.08
+Pucallpa,Puerto Productores,deslizador,bajada,creciente,1000,29.54
+Yurimaguas,Puerto Masusa,deslizador,bajada,creciente,747,22.24
+Pucallpa,Puerto Henry,deslizador,bajada,vaciante,1001,31.2
+Nauta,Puerto Masusa,rapido,bajada,vaciante,97,2.78
+Yurimaguas,Puerto Bellavista Nanay,deslizador,bajada,vaciante,753,25.91
+Yurimaguas,Puerto Productores,rapido,bajada,vaciante,753,20.57
+Pucallpa,Puerto Bellavista Nanay,rapido,bajada,vaciante,995,27.63
+Puerto Productores,Santa Rosa,deslizador,bajada,vaciante,485,17.94
+Contamana,Puerto Masusa,rapido,bajada,creciente,853,20.11
+Puerto Henry,Caballococha,rapido,bajada,creciente,419,10.9
+Puerto Bellavista Nanay,Pucallpa,rapido,surcada,vaciante,1003,32.74
+Puerto Productores,Contamana,lancha,surcada,creciente,851,77.59
+Puerto Productores,Yurimaguas,lancha,surcada,vaciante,749,63.61
+Puerto Bellavista Nanay,Contamana,lancha,surcada,vaciante,853,62.55
+Pebas,Puerto Henry,rapido,surcada,vaciante,288,8.91
+Puerto Bellavista Nanay,Pebas,rapido,bajada,vaciante,295,8.03
+Pebas,Puerto Bellavista Nanay,deslizador,surcada,creciente,287,10.93
+Caballococha,Puerto Productores,lancha,surcada,vaciante,422,34.3
+Puerto Productores,Nauta,rapido,surcada,creciente,99,3.28
+Contamana,Puerto Masusa,lancha,bajada,vaciante,852,53.33
+Caballococha,Puerto Henry,rapido,surcada,creciente,419,15.43
+Puerto Bellavista Nanay,Pucallpa,rapido,surcada,creciente,999,31.6
+Puerto Masusa,Caballococha,rapido,bajada,creciente,421,11.27
+Puerto Henry,Contamana,lancha,surcada,creciente,851,80.51
+Puerto Henry,Contamana,rapido,surcada,creciente,849,24.05
+Puerto Henry,Caballococha,deslizador,bajada,vaciante,420,14.58
+Puerto Masusa,Santa Rosa,rapido,bajada,vaciante,479,13.46
+Pucallpa,Puerto Masusa,rapido,bajada,vaciante,999,29.04
+Puerto Masusa,Nauta,lancha,surcada,vaciante,105,9.66
+Caballococha,Puerto Henry,lancha,surcada,vaciante,420,27.66
+Requena,Puerto Henry,rapido,bajada,vaciante,195,5.35
+Pucallpa,Puerto Productores,deslizador,bajada,creciente,1000,28.38
+Pebas,Puerto Masusa,rapido,surcada,creciente,289,9.73
+Pebas,Puerto Masusa,deslizador,surcada,vaciante,292,11.51
+Santa Rosa,Puerto Bellavista Nanay,rapido,surcada,creciente,483,14.13
+Nauta,Puerto Masusa,deslizador,bajada,vaciante,105,4.27
+Yurimaguas,Puerto Productores,rapido,bajada,vaciante,752,24.02
+Contamana,Puerto Productores,lancha,bajada,creciente,852,43.4
+Puerto Productores,Caballococha,rapido,bajada,vaciante,415,11.08
+Puerto Bellavista Nanay,Nauta,lancha,surcada,creciente,105,10.99
+Santa Rosa,Puerto Henry,deslizador,surcada,vaciante,485,21.46
+Puerto Masusa,Pucallpa,lancha,surcada,creciente,1002,92.37
+Santa Rosa,Puerto Masusa,lancha,surcada,creciente,485,40.75
+Requena,Puerto Productores,rapido,bajada,vaciante,195,5.94
+Puerto Masusa,Contamana,lancha,surcada,creciente,847,75.06
+Puerto Henry,Caballococha,deslizador,bajada,creciente,417,12.08
+Pebas,Puerto Henry,deslizador,surcada,vaciante,293,12.18
+Contamana,Puerto Masusa,rapido,bajada,creciente,848,22.03
+Puerto Productores,Contamana,rapido,surcada,vaciante,851,23.66
+Pucallpa,Puerto Bellavista Nanay,lancha,bajada,creciente,1004,48.59
+Nauta,Puerto Bellavista Nanay,lancha,bajada,vaciante,95,6.8
+Puerto Bellavista Nanay,Pucallpa,deslizador,surcada,vaciante,996,41.86
+Yurimaguas,Puerto Masusa,rapido,bajada,creciente,754,17.47
+Puerto Bellavista Nanay,Santa Rosa,deslizador,bajada,vaciante,476,15.65
+Puerto Bellavista Nanay,Caballococha,deslizador,bajada,creciente,418,11.22
+Puerto Bellavista Nanay,Pucallpa,lancha,surcada,vaciante,999,86.39
+Puerto Productores,Pucallpa,rapido,surcada,vaciante,996,32.45
+Mazán,Puerto Masusa,lancha,surcada,creciente,71,7.27
+Yurimaguas,Puerto Productores,deslizador,bajada,vaciante,754,24.73
+Pucallpa,Puerto Henry,rapido,bajada,vaciante,1000,27.92
+Caballococha,Puerto Henry,rapido,surcada,vaciante,423,15.74
+Puerto Masusa,Contamana,deslizador,surcada,creciente,849,34.39
+Puerto Masusa,Mazán,rapido,bajada,vaciante,67,2.02
+Requena,Puerto Productores,deslizador,bajada,creciente,188,5.77
+Puerto Masusa,Pucallpa,deslizador,surcada,creciente,1000,42.13
+Nauta,Puerto Productores,rapido,bajada,creciente,99,2.53
+Puerto Bellavista Nanay,Pucallpa,deslizador,surcada,vaciante,1003,43.43
+Puerto Masusa,Yurimaguas,deslizador,surcada,vaciante,751,32.35
+Santa Rosa,Puerto Masusa,rapido,surcada,creciente,477,15.42
+Puerto Henry,Requena,deslizador,surcada,vaciante,193,7.64
+Puerto Productores,Mazán,deslizador,bajada,vaciante,65,2.33
+Nauta,Puerto Bellavista Nanay,rapido,bajada,vaciante,101,3.19
+Yurimaguas,Puerto Henry,deslizador,bajada,vaciante,754,22.29
+Puerto Henry,Yurimaguas,deslizador,surcada,creciente,751,32.15
+Puerto Masusa,Pucallpa,rapido,surcada,vaciante,997,34.85
+Pucallpa,Puerto Masusa,rapido,bajada,vaciante,1005,28.56
+Puerto Masusa,Pebas,rapido,bajada,creciente,294,8.14
+Nauta,Puerto Bellavista Nanay,lancha,bajada,vaciante,104,7.53
+Puerto Masusa,Pucallpa,lancha,surcada,vaciante,996,71.36
+Puerto Productores,Pebas,deslizador,bajada,vaciante,292,10.18
+Nauta,Puerto Productores,rapido,bajada,vaciante,96,2.75
+Pucallpa,Puerto Bellavista Nanay,deslizador,bajada,creciente,1004,28.25
+Contamana,Puerto Henry,rapido,bajada,vaciante,852,26.41
+Puerto Productores,Yurimaguas,lancha,surcada,creciente,752,73.13
+Puerto Masusa,Santa Rosa,deslizador,bajada,creciente,479,13.11
+Puerto Productores,Contamana,rapido,surcada,vaciante,853,29.56
+Puerto Masusa,Contamana,rapido,surcada,creciente,855,28.47
+Santa Rosa,Puerto Henry,deslizador,surcada,vaciante,476,20.7
+Yurimaguas,Puerto Henry,rapido,bajada,vaciante,755,21.09
+Puerto Masusa,Contamana,deslizador,surcada,creciente,848,34.52
+Yurimaguas,Puerto Henry,lancha,bajada,creciente,747,42.64
+Nauta,Puerto Masusa,lancha,bajada,creciente,104,6.49
+Requena,Puerto Henry,rapido,bajada,creciente,194,5.2
+Pucallpa,Puerto Bellavista Nanay,deslizador,bajada,creciente,1002,28.71
+Puerto Henry,Yurimaguas,rapido,surcada,vaciante,754,26.15
+Yurimaguas,Puerto Henry,rapido,bajada,vaciante,754,20.26
+Requena,Puerto Masusa,rapido,bajada,vaciante,186,5.22
+Puerto Masusa,Requena,rapido,surcada,creciente,193,5.87
+Requena,Puerto Bellavista Nanay,deslizador,bajada,creciente,185,5.48
+Puerto Masusa,Pucallpa,rapido,surcada,creciente,1000,33.03
+Puerto Henry,Santa Rosa,lancha,bajada,vaciante,479,29.69
+Caballococha,Puerto Bellavista Nanay,lancha,surcada,vaciante,416,32.4
+Puerto Bellavista Nanay,Nauta,rapido,surcada,creciente,99,3.51
+Puerto Productores,Yurimaguas,deslizador,surcada,vaciante,752,31.91
+Puerto Henry,Contamana,rapido,surcada,creciente,845,25.68
+Puerto Masusa,Pucallpa,deslizador,surcada,creciente,1003,39.93
+Contamana,Puerto Bellavista Nanay,lancha,bajada,creciente,845,36.16
+Puerto Masusa,Yurimaguas,rapido,surcada,creciente,755,20.28
+Puerto Henry,Contamana,lancha,surcada,vaciante,853,64.4
+Caballococha,Puerto Henry,deslizador,surcada,vaciante,416,18.88
+Puerto Masusa,Mazán,lancha,bajada,creciente,68,4.53
+Puerto Masusa,Yurimaguas,rapido,surcada,vaciante,755,22.89
+Puerto Masusa,Requena,rapido,surcada,creciente,190,5.89
+Puerto Henry,Pucallpa,lancha,surcada,vaciante,1002,82.75
+Yurimaguas,Puerto Productores,lancha,bajada,vaciante,746,33.31
+Puerto Productores,Requena,rapido,surcada,creciente,189,7.05
+Yurimaguas,Puerto Henry,deslizador,bajada,vaciante,750,22.1
+Caballococha,Puerto Masusa,deslizador,surcada,vaciante,415,17.82
+Nauta,Puerto Henry,deslizador,bajada,vaciante,97,3.84
+Puerto Masusa,Pucallpa,rapido,surcada,creciente,1004,28.86
+Puerto Masusa,Nauta,rapido,surcada,vaciante,96,3.11
+Puerto Productores,Pucallpa,deslizador,surcada,creciente,997,39.5
+Pucallpa,Puerto Masusa,rapido,bajada,creciente,1002,25.31
+Puerto Productores,Mazán,lancha,bajada,creciente,66,4.67
+Pucallpa,Puerto Productores,lancha,bajada,vaciante,1000,52.83
+Contamana,Puerto Henry,rapido,bajada,vaciante,855,20.73
+Requena,Puerto Productores,rapido,bajada,creciente,187,4.97
+Yurimaguas,Puerto Henry,deslizador,bajada,vaciante,746,27.25
+Nauta,Puerto Bellavista Nanay,rapido,bajada,vaciante,104,3.83
+Contamana,Puerto Henry,deslizador,bajada,vaciante,853,31.18
+Contamana,Puerto Bellavista Nanay,rapido,bajada,creciente,845,21.91
+Yurimaguas,Puerto Masusa,rapido,bajada,creciente,753,17.16
+Caballococha,Puerto Henry,lancha,surcada,vaciante,423,33.85
+Puerto Henry,Contamana,rapido,surcada,creciente,854,30.31
+Puerto Productores,Mazán,deslizador,bajada,creciente,75,2.64
+Requena,Puerto Bellavista Nanay,deslizador,bajada,creciente,193,5.74
+Yurimaguas,Puerto Henry,lancha,bajada,vaciante,755,39.68
+Puerto Bellavista Nanay,Mazán,rapido,bajada,vaciante,70,2.37
+Contamana,Puerto Masusa,rapido,bajada,vaciante,847,23.06
+Puerto Masusa,Nauta,rapido,surcada,creciente,97,3.12
+Puerto Bellavista Nanay,Nauta,rapido,surcada,vaciante,97,3.68
+Mazán,Puerto Bellavista Nanay,rapido,surcada,creciente,72,2.23
+Pucallpa,Puerto Productores,rapido,bajada,creciente,1003,23.35
+Contamana,Puerto Bellavista Nanay,rapido,bajada,vaciante,855,23.49
+Puerto Productores,Contamana,rapido,surcada,creciente,849,26.46
+Yurimaguas,Puerto Masusa,deslizador,bajada,creciente,746,19.63
+Puerto Productores,Pucallpa,deslizador,surcada,vaciante,996,36.17
+Yurimaguas,Puerto Henry,lancha,bajada,creciente,751,40.83
+Pucallpa,Puerto Masusa,rapido,bajada,creciente,1003,22.26
+Puerto Henry,Pucallpa,rapido,surcada,vaciante,1004,32.68
+Mazán,Puerto Bellavista Nanay,rapido,surcada,vaciante,69,2.52
+Yurimaguas,Puerto Masusa,rapido,bajada,vaciante,755,20.51
+Nauta,Puerto Productores,deslizador,bajada,creciente,97,2.88
+Pebas,Puerto Productores,rapido,surcada,creciente,286,9.17
+Puerto Henry,Requena,deslizador,surcada,vaciante,188,7.08
+Santa Rosa,Puerto Henry,lancha,surcada,creciente,483,45.97
+Yurimaguas,Puerto Masusa,deslizador,bajada,vaciante,752,26.64
+Puerto Bellavista Nanay,Yurimaguas,lancha,surcada,vaciante,748,57.86
+Yurimaguas,Puerto Masusa,rapido,bajada,vaciante,752,19.78
+Puerto Masusa,Santa Rosa,lancha,bajada,vaciante,485,29.72
+Contamana,Puerto Masusa,lancha,bajada,vaciante,847,46.99
+Mazán,Puerto Masusa,rapido,surcada,vaciante,68,2.69
+Puerto Henry,Requena,deslizador,surcada,vaciante,194,8.22
+Puerto Productores,Caballococha,rapido,bajada,creciente,420,10.86
+Mazán,Puerto Productores,rapido,surcada,creciente,67,2.14
+Puerto Masusa,Caballococha,deslizador,bajada,creciente,425,14.38
+Nauta,Puerto Productores,lancha,bajada,creciente,97,4.99
+Puerto Bellavista Nanay,Santa Rosa,rapido,bajada,vaciante,479,14.16
+Puerto Masusa,Caballococha,rapido,bajada,creciente,425,9.79
+Puerto Masusa,Santa Rosa,lancha,bajada,vaciante,476,26.61
+Puerto Henry,Yurimaguas,lancha,surcada,vaciante,750,61.89
+Pebas,Puerto Bellavista Nanay,rapido,surcada,vaciante,286,8.44
+Puerto Bellavista Nanay,Pucallpa,rapido,surcada,creciente,998,34.23
+Pucallpa,Puerto Masusa,rapido,bajada,vaciante,1004,27.17
+Nauta,Puerto Productores,deslizador,bajada,creciente,102,3.32
+Pucallpa,Puerto Productores,lancha,bajada,vaciante,999,60.63
+Puerto Bellavista Nanay,Yurimaguas,rapido,surcada,creciente,754,22.0
+Caballococha,Puerto Henry,lancha,surcada,creciente,424,41.1
+Puerto Masusa,Caballococha,rapido,bajada,vaciante,424,13.08
+Puerto Henry,Caballococha,rapido,bajada,creciente,423,11.75
+Pucallpa,Puerto Productores,deslizador,bajada,vaciante,1002,34.28
+Pucallpa,Puerto Bellavista Nanay,deslizador,bajada,creciente,999,27.58
+Mazán,Puerto Henry,rapido,surcada,creciente,65,2.18
+Puerto Bellavista Nanay,Pucallpa,rapido,surcada,creciente,1001,33.61
+Requena,Puerto Masusa,rapido,bajada,vaciante,191,4.62
+Puerto Masusa,Pucallpa,rapido,surcada,creciente,1003,33.65
+Pucallpa,Puerto Productores,rapido,bajada,creciente,999,21.76
+Puerto Henry,Pucallpa,rapido,surcada,creciente,997,32.55
+Yurimaguas,Puerto Productores,lancha,bajada,creciente,751,32.48
+Caballococha,Puerto Productores,rapido,surcada,creciente,422,12.02
+Contamana,Puerto Henry,lancha,bajada,creciente,851,38.51
+Puerto Masusa,Pebas,lancha,bajada,creciente,294,15.82
+Puerto Henry,Yurimaguas,deslizador,surcada,vaciante,747,33.53
+Pucallpa,Puerto Bellavista Nanay,rapido,bajada,creciente,995,24.32
+Santa Rosa,Puerto Masusa,lancha,surcada,vaciante,481,40.86
+Pebas,Puerto Masusa,deslizador,surcada,creciente,287,12.95
+Pebas,Puerto Bellavista Nanay,lancha,surcada,vaciante,287,22.6
+Puerto Masusa,Yurimaguas,rapido,surcada,vaciante,748,24.71
+Puerto Productores,Nauta,rapido,surcada,creciente,104,3.6
+Pucallpa,Puerto Masusa,lancha,bajada,vaciante,995,50.57
+Requena,Puerto Bellavista Nanay,rapido,bajada,creciente,194,4.99
+Puerto Bellavista Nanay,Yurimaguas,rapido,surcada,vaciante,755,22.19
+Puerto Bellavista Nanay,Yurimaguas,rapido,surcada,vaciante,752,23.99
+Requena,Puerto Henry,rapido,bajada,creciente,185,4.56
+Puerto Masusa,Yurimaguas,lancha,surcada,vaciante,750,61.07
+Yurimaguas,Puerto Masusa,deslizador,bajada,vaciante,752,27.74
+Puerto Bellavista Nanay,Santa Rosa,deslizador,bajada,vaciante,480,17.15
+Pucallpa,Puerto Productores,lancha,bajada,creciente,996,55.08
+Puerto Bellavista Nanay,Santa Rosa,deslizador,bajada,creciente,485,14.96
+Nauta,Puerto Productores,deslizador,bajada,vaciante,105,4.35
+Puerto Productores,Santa Rosa,lancha,bajada,vaciante,483,27.33
+Mazán,Puerto Productores,deslizador,surcada,vaciante,75,3.44
+Pucallpa,Puerto Productores,lancha,bajada,creciente,1003,51.16
+Puerto Bellavista Nanay,Pucallpa,lancha,surcada,vaciante,1001,83.56
+Pucallpa,Puerto Masusa,rapido,bajada,creciente,996,22.45
+Pebas,Puerto Bellavista Nanay,rapido,surcada,vaciante,285,8.16
+Contamana,Puerto Bellavista Nanay,lancha,bajada,creciente,855,43.38
+Puerto Henry,Caballococha,rapido,bajada,creciente,424,9.66
+Pucallpa,Puerto Masusa,rapido,bajada,creciente,1004,24.08
+Caballococha,Puerto Henry,rapido,surcada,creciente,421,13.02
+Santa Rosa,Puerto Bellavista Nanay,rapido,surcada,creciente,483,14.53
+Puerto Masusa,Requena,lancha,surcada,creciente,191,19.66
+Puerto Masusa,Yurimaguas,rapido,surcada,vaciante,749,24.22
+Puerto Bellavista Nanay,Requena,deslizador,surcada,vaciante,194,7.53
+Contamana,Puerto Henry,rapido,bajada,vaciante,846,22.68
+Puerto Masusa,Pebas,rapido,bajada,vaciante,286,8.65
+Puerto Masusa,Nauta,rapido,surcada,vaciante,96,3.51
+Puerto Productores,Contamana,deslizador,surcada,creciente,846,38.03
+Puerto Productores,Contamana,lancha,surcada,vaciante,851,69.89
+Contamana,Puerto Henry,lancha,bajada,creciente,847,37.05
+Puerto Henry,Requena,rapido,surcada,vaciante,191,6.29
+Pebas,Puerto Bellavista Nanay,rapido,surcada,creciente,288,10.06
+Puerto Bellavista Nanay,Pucallpa,rapido,surcada,creciente,1004,28.34
+Puerto Masusa,Pucallpa,deslizador,surcada,creciente,998,46.08
+Puerto Masusa,Pucallpa,rapido,surcada,vaciante,1005,28.61
+Puerto Masusa,Yurimaguas,rapido,surcada,vaciante,754,24.08
+Requena,Puerto Productores,lancha,bajada,creciente,192,10.85
+Pebas,Puerto Bellavista Nanay,lancha,surcada,creciente,287,25.29
+Contamana,Puerto Bellavista Nanay,rapido,bajada,creciente,846,18.88
+Contamana,Puerto Productores,deslizador,bajada,vaciante,850,29.21
+Mazán,Puerto Productores,lancha,surcada,creciente,75,7.29
+Contamana,Puerto Masusa,deslizador,bajada,vaciante,851,27.12
+Puerto Henry,Nauta,rapido,surcada,creciente,101,3.17
+Puerto Bellavista Nanay,Mazán,rapido,bajada,creciente,71,2.18
+Puerto Masusa,Santa Rosa,rapido,bajada,creciente,482,12.34
+Puerto Masusa,Yurimaguas,rapido,surcada,vaciante,745,21.51
+Pebas,Puerto Productores,rapido,surcada,vaciante,287,10.54
+Pucallpa,Puerto Bellavista Nanay,deslizador,bajada,vaciante,998,31.28
+Puerto Bellavista Nanay,Pebas,deslizador,bajada,creciente,294,9.7
+Puerto Henry,Pucallpa,rapido,surcada,creciente,996,29.78
+Puerto Masusa,Contamana,lancha,surcada,creciente,852,81.57
+Pucallpa,Puerto Bellavista Nanay,lancha,bajada,vaciante,1004,61.03
+Nauta,Puerto Henry,rapido,bajada,vaciante,99,3.33
+Puerto Masusa,Contamana,rapido,surcada,creciente,850,25.63
+Mazán,Puerto Henry,deslizador,surcada,vaciante,71,3.4
+Puerto Henry,Mazán,deslizador,bajada,creciente,67,2.64
+Requena,Puerto Masusa,lancha,bajada,creciente,192,11.34
+Santa Rosa,Puerto Bellavista Nanay,deslizador,surcada,vaciante,481,22.07
+Mazán,Puerto Productores,deslizador,surcada,creciente,68,3.13
+Pucallpa,Puerto Bellavista Nanay,rapido,bajada,vaciante,996,28.59
+Contamana,Puerto Productores,rapido,bajada,vaciante,852,18.27
+Nauta,Puerto Masusa,lancha,bajada,creciente,95,5.23
+Pucallpa,Puerto Bellavista Nanay,rapido,bajada,creciente,996,24.79
+Puerto Bellavista Nanay,Pebas,deslizador,bajada,vaciante,287,9.25
+Pebas,Puerto Masusa,lancha,surcada,creciente,294,24.63
+Puerto Productores,Mazán,rapido,bajada,vaciante,71,2.25
+Puerto Henry,Santa Rosa,lancha,bajada,creciente,480,25.86
+Puerto Bellavista Nanay,Contamana,deslizador,surcada,vaciante,846,30.55
+Contamana,Puerto Bellavista Nanay,lancha,bajada,creciente,849,39.85
+Pucallpa,Puerto Productores,deslizador,bajada,creciente,1002,25.74
+Puerto Bellavista Nanay,Contamana,deslizador,surcada,creciente,851,36.82
+Yurimaguas,Puerto Bellavista Nanay,rapido,bajada,creciente,755,17.22
+Puerto Productores,Pebas,rapido,bajada,vaciante,287,8.01
+Puerto Masusa,Santa Rosa,rapido,bajada,creciente,479,12.03
+Nauta,Puerto Masusa,rapido,bajada,creciente,105,3.07
+Yurimaguas,Puerto Bellavista Nanay,deslizador,bajada,creciente,746,24.07
+Nauta,Puerto Henry,deslizador,bajada,creciente,102,3.86
+Puerto Henry,Pebas,lancha,bajada,vaciante,288,17.03
+Puerto Productores,Pucallpa,lancha,surcada,creciente,999,95.44
+Pebas,Puerto Productores,rapido,surcada,creciente,285,10.35
+Contamana,Puerto Henry,rapido,bajada,vaciante,847,25.24
+Pucallpa,Puerto Henry,rapido,bajada,creciente,1004,23.47
+Mazán,Puerto Masusa,rapido,surcada,vaciante,68,2.51
+Contamana,Puerto Productores,deslizador,bajada,vaciante,855,29.35
+Puerto Bellavista Nanay,Caballococha,rapido,bajada,creciente,415,10.78
+Yurimaguas,Puerto Bellavista Nanay,rapido,bajada,creciente,746,16.1
+Puerto Masusa,Pucallpa,lancha,surcada,vaciante,1004,73.56
+Requena,Puerto Productores,deslizador,bajada,creciente,185,6.16
+Yurimaguas,Puerto Bellavista Nanay,rapido,bajada,creciente,755,18.13
+Puerto Masusa,Pucallpa,deslizador,surcada,creciente,996,36.11
+Puerto Masusa,Pucallpa,rapido,surcada,creciente,1005,32.17
+Puerto Henry,Contamana,rapido,surcada,vaciante,846,23.88
+Santa Rosa,Puerto Masusa,rapido,surcada,creciente,485,15.55
+Mazán,Puerto Bellavista Nanay,lancha,surcada,creciente,73,7.01
+Puerto Henry,Pucallpa,lancha,surcada,vaciante,999,79.62
+Caballococha,Puerto Masusa,rapido,surcada,vaciante,419,12.95
+Puerto Bellavista Nanay,Mazán,deslizador,bajada,creciente,70,2.87
+Puerto Productores,Requena,rapido,surcada,creciente,193,6.8
+Puerto Henry,Nauta,lancha,surcada,creciente,100,9.31
+Puerto Henry,Santa Rosa,lancha,bajada,vaciante,481,28.42
+Puerto Masusa,Santa Rosa,rapido,bajada,creciente,485,12.67
+Pebas,Puerto Productores,lancha,surcada,vaciante,289,23.16
+Puerto Bellavista Nanay,Pebas,rapido,bajada,creciente,288,7.12
+Mazán,Puerto Bellavista Nanay,rapido,surcada,vaciante,68,2.89
+Puerto Henry,Mazán,deslizador,bajada,creciente,71,2.76
+Puerto Masusa,Contamana,deslizador,surcada,creciente,855,35.99
+Puerto Productores,Pucallpa,lancha,surcada,vaciante,998,66.82
+Puerto Productores,Santa Rosa,rapido,bajada,vaciante,478,14.46
+Caballococha,Puerto Bellavista Nanay,deslizador,surcada,vaciante,416,15.77
+Contamana,Puerto Bellavista Nanay,rapido,bajada,creciente,847,20.0
+Yurimaguas,Puerto Bellavista Nanay,rapido,bajada,vaciante,750,19.8
+Puerto Henry,Nauta,rapido,surcada,creciente,102,3.81
+Puerto Henry,Pucallpa,deslizador,surcada,vaciante,1002,40.54
+Requena,Puerto Henry,deslizador,bajada,creciente,190,6.27
+Requena,Puerto Bellavista Nanay,lancha,bajada,vaciante,195,11.25
+Puerto Henry,Requena,lancha,surcada,vaciante,186,18.08
+Pebas,Puerto Productores,rapido,surcada,creciente,288,10.42
+Pucallpa,Puerto Masusa,deslizador,bajada,creciente,996,33.29
+Puerto Henry,Nauta,rapido,surcada,vaciante,100,4.04
+Puerto Bellavista Nanay,Nauta,lancha,surcada,vaciante,101,10.26
+Puerto Henry,Contamana,rapido,surcada,creciente,852,27.5
+Puerto Bellavista Nanay,Contamana,rapido,surcada,vaciante,853,26.64
+Puerto Henry,Pucallpa,rapido,surcada,vaciante,1005,34.18
+Contamana,Puerto Bellavista Nanay,lancha,bajada,creciente,850,39.54
+Puerto Masusa,Pucallpa,lancha,surcada,vaciante,997,88.77
+Nauta,Puerto Productores,lancha,bajada,vaciante,102,6.75
+Puerto Henry,Pucallpa,lancha,surcada,creciente,1005,88.25
+Puerto Bellavista Nanay,Pebas,lancha,bajada,creciente,287,16.45
+Requena,Puerto Productores,deslizador,bajada,vaciante,190,7.3
+Puerto Masusa,Contamana,rapido,surcada,vaciante,845,25.9
+Nauta,Puerto Productores,rapido,bajada,creciente,95,2.56
+Puerto Masusa,Pebas,rapido,bajada,creciente,287,8.1
+Contamana,Puerto Masusa,lancha,bajada,creciente,850,40.81
+Contamana,Puerto Henry,rapido,bajada,vaciante,851,20.55
+Pebas,Puerto Henry,lancha,surcada,vaciante,293,22.67
+Puerto Bellavista Nanay,Pebas,rapido,bajada,creciente,289,6.24
+Puerto Productores,Requena,lancha,surcada,vaciante,190,19.26
+Puerto Henry,Requena,deslizador,surcada,vaciante,186,7.13
+Yurimaguas,Puerto Productores,lancha,bajada,creciente,755,33.76
+Puerto Productores,Pucallpa,rapido,surcada,creciente,996,27.78
+Mazán,Puerto Bellavista Nanay,rapido,surcada,vaciante,71,2.42
+Puerto Henry,Contamana,rapido,surcada,vaciante,846,26.9
+Puerto Masusa,Pebas,rapido,bajada,creciente,286,7.66
+Pucallpa,Puerto Masusa,lancha,bajada,creciente,1004,50.75

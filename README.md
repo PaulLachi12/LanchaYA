@@ -126,3 +126,51 @@ La interfaz web estará disponible en `http://localhost:5173`.
 4. **Búsqueda, filtrado, ordenamiento y paginación:** Búsqueda textual (`?q=`), filtrado por intervalo de tarifa (`?precioMin=&precioMax=`), ordenamiento multicriterio (`?orden=&dir=`), filtros rápidos por ventana de tiempo (salidas del día y próximas 48 horas) y paginación de resultados (`?page=1&limit=6`).
 5. **Ficha de detalle y experiencia de uso:** Temporizador de cuenta regresiva hacia la hora de zarpe, indicador porcentual de ocupación, enlace directo para compartir itinerario por WhatsApp, notificaciones de estado, persistencia de preferencias en `localStorage` y tema oscuro.
 6. **Arquitectura de backend:** Separación modular de rutas, controladores y validadores (`validators.js`), registro de actividad HTTP con tiempos de respuesta, estructura de error estandarizada `{ "error": true, "mensaje": "..." }`, configuración por variables de entorno y colección de pruebas adjunta en el repositorio.
+
+---
+
+## T07 · Predicción del tiempo de viaje (ML + Django REST + React)
+
+Servicio aparte que estima cuántas horas dura un viaje fluvial. La API Node/Express sigue atendiendo el CRUD.
+
+```text
+lanchaya/
+├── ml/
+│   ├── generar_dataset.py                     # genera viajes.csv SINTÉTICO (semilla fija)
+│   ├── viajes.csv                             # 450 viajes (más rutas largas)
+│   ├── S10_T07_Entrenamiento_LanchaYa.ipynb   # cuaderno de Colab (entrena y exporta lanchaya-artefactos.zip)
+│   ├── exportar.sql                           # consulta de referencia para exportar viajes reales desde MySQL
+│   ├── solicitud_datos_apn.md                 # modelo de solicitud de registros históricos reales
+│   └── artefactos_previos/                    # modelo de una corrida anterior (no compatible con la API actual)
+├── lanchaya-ml/                               # API Django (POST /api/predecir/, GET /api/modelo/)
+│   └── prediccion/modelos/                    # aquí van .keras, .joblib y metadata.json
+└── frontend/src/pages/EstimarTiempo.jsx       # página «Estimar tiempo» (pestaña del menú)
+```
+
+### Entrenar y levantar la API (Python 3.12)
+1. En Google Colab, abrir `ml/S10_T07_Entrenamiento_LanchaYa.ipynb`, subir `ml/viajes.csv`, ejecutar todo y descargar `lanchaya-artefactos.zip`.
+2. Descomprimirlo: copiar `modelo_tiempo.keras`, `preprocesador.joblib` y `metadata.json` en `lanchaya-ml/prediccion/modelos/`, y usar su `requirements.txt` (versiones exactas de Colab) en `lanchaya-ml/`.
+3. ```bash
+   cd lanchaya-ml
+   py -3.12 -m venv .venv && .venv\Scriptsctivate
+   pip install -r requirements.txt
+   python manage.py runserver 8000
+   ```
+4. En `frontend/.env` agregar `VITE_ML_URL=http://localhost:8000`.
+
+Comportamiento de la API: valida la entrada (`400` con el detalle del campo), rechaza rutas que no estaban en el entrenamiento (`400`) y, si el modelo aún no está instalado, responde una estimación referencial por velocidad supuesta (`metodo: "referencial"`); `GET /api/modelo/` responde `503`.
+
+### Resultados del modelo (entrenado en Colab con viajes.csv sintético)
+| MAE del modelo (h) | MAE base (h) | Filas |
+|---|---|---|
+| 2,18 | 13,52 | 450 (90 en prueba) |
+
+### Origen de los datos
+`viajes.csv` es **sintético**: se simula con distancia ÷ velocidad efectiva (según tipo de embarcación, sentido y temporada) más paradas y ruido. No son viajes medidos. Reemplazar por viajes reales cuando se registren (columnas: `origen,destino,tipo_embarcacion,sentido,temporada,distancia_km,duracion_horas`; ver `ml/exportar.sql`).
+
+## Declaración de uso de IA
+- Herramienta(s): 
+- Para qué la usamos (pasos concretos): 
+- Qué parte del código o del texto vino de la IA: 
+- Cómo verificamos que funcionaba: 
+- Qué cambiamos de lo que propuso: 

@@ -1,6 +1,15 @@
-node_modules/
-dist/
-.env
-.DS_Store
-*.log
 
+
+*.log
+*.log
+.DS_Store
+.backend.log
+.django.log
+.env
+.frontend.log
+.ipynb_checkpoints/
+.venv/
+__pycache__/
+db.sqlite3
+dist/
+node_modules/

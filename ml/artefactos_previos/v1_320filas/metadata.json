@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "mae_test": 1.7363,
+  "mae_base": 13.4196,
+  "filas": 320,
+  "filas_prueba": 64,
+  "rutas_entrenamiento": [
+    [
+      "caballococha",
+      "puerto bellavista nanay"
+    ],
+    [
+      "caballococha",
+      "puerto henry"
+    ],
+    [
+      "caballococha",
+      "puerto masusa"
+    ],
+    [
+      "caballococha",
+      "puerto productores"
+    ],
+    [
+      "contamana",
+      "puerto bellavista nanay"
+    ],
+    [
+      "contamana",
+      "puerto henry"
+    ],
+    [
+      "contamana",
+      "puerto masusa"
+    ],
+    [
+      "mazán",
+      "puerto bellavista nanay"
+    ],
+    [
+      "mazán",
+      "puerto henry"
+    ],
+    [
+      "mazán",
+      "puerto masusa"
+    ],
+    [
+      "mazán",
+      "puerto productores"
+    ],
+    [
+      "nauta",
+      "puerto bellavista nanay"
+    ],
+    [
+      "nauta",
+      "puerto henry"
+    ],
+    [
+      "nauta",
+      "puerto masusa"
+    ],
+    [
+      "nauta",
+      "puerto productores"
+    ],
+    [
+      "pebas",
+      "puerto bellavista nanay"
+    ],
+    [
+      "pebas",
+      "puerto henry"
+    ],
+    [
+      "pucallpa",
+      "puerto bellavista nanay"
+    ],
+    [
+      "pucallpa",
+      "puerto henry"
+    ],
+    [
+      "pucallpa",
+      "puerto productores"
+    ],
+    [
+      "puerto bellavista nanay",
+      "caballococha"
+    ],
+    [
+      "puerto bellavista nanay",
+      "mazán"
+    ],
+    [
+      "puerto bellavista nanay",
+      "nauta"
+    ],
+    [
+      "puerto bellavista nanay",
+      "pebas"
+    ],
+    [
+      "puerto bellavista nanay",
+      "requena"
+    ],
+    [
+      "puerto bellavista nanay",
+      "santa rosa"
+    ],
+    [
+      "puerto bellavista nanay",
+      "yurimaguas"
+    ],
+    [
+      "puerto henry",
+      "caballococha"
+    ],
+    [
+      "puerto henry",
+      "contamana"
+    ],
+    [
+      "puerto henry",
+      "mazán"
+    ],
+    [
+      "puerto henry",
+      "nauta"
+    ],
+    [
+      "puerto henry",
+      "pebas"
+    ],
+    [
+      "puerto henry",
+      "pucallpa"
+    ],
+    [
+      "puerto henry",
+      "requena"
+    ],
+    [
+      "puerto henry",
+      "yurimaguas"
+    ],
+    [
+      "puerto masusa",
+      "caballococha"
+    ],
+    [
+      "puerto masusa",
+      "contamana"
+    ],
+    [
+      "puerto masusa",
+      "mazán"
+    ],
+    [
+      "puerto masusa",
+      "nauta"
+    ],
+    [
+      "puerto masusa",
+      "requena"
+    ],
+    [
+      "puerto masusa",
+      "santa rosa"
+    ],
+    [
+      "puerto masusa",
+      "yurimaguas"
+    ],
+    [
+      "puerto productores",
+      "caballococha"
+    ],
+    [
+      "puerto productores",
+      "contamana"
+    ],
+    [
+      "puerto productores",
+      "mazán"
+    ],
+    [
+      "puerto productores",
+      "nauta"
+    ],
+    [
+      "puerto productores",
+      "pebas"
+    ],
+    [
+      "puerto productores",
+      "pucallpa"
+    ],
+    [
+      "puerto productores",
+      "requena"
+    ],
+    [
+      "puerto productores",
+      "santa rosa"
+    ],
+    [
+      "puerto productores",
+      "yurimaguas"
+    ],
+    [
+      "requena",
+      "puerto henry"
+    ],
+    [
+      "requena",
+      "puerto masusa"
+    ],
+    [
+      "requena",
+      "puerto productores"
+    ],
+    [
+      "santa rosa",
+      "puerto bellavista nanay"
+    ],
+    [
+      "santa rosa",
+      "puerto henry"
+    ],
+    [
+      "santa rosa",
+      "puerto masusa"
+    ],
+    [
+      "santa rosa",
+      "puerto productores"
+    ],
+    [
+      "yurimaguas",
+      "puerto bellavista nanay"
+    ],
+    [
+      "yurimaguas",
+      "puerto henry"
+    ],
+    [
+      "yurimaguas",
+      "puerto masusa"
+    ],
+    [
+      "yurimaguas",
+      "puerto productores"
+    ]
+  ]
+}

@@ -16,6 +16,7 @@ import SalidaDetalle from './components/SalidaDetalle';
 import EmpresasView from './components/EmpresasView';
 import ReservaConsulta from './components/ReservaConsulta';
 import PanelEstadisticas from './components/PanelEstadisticas';
+import EstimarTiempo from './pages/EstimarTiempo';
 import {
   IconPlus,
   IconMoon,
@@ -298,6 +299,13 @@ export default function App() {
             >
               Estadísticas
             </button>
+            <button
+              type="button"
+              className={`nav-tab ${vistaActiva === 'estimar' ? 'is-active' : ''}`}
+              onClick={() => setVistaActiva('estimar')}
+            >
+              Estimar tiempo
+            </button>
           </nav>
 
           <div className="site-nav__actions">
@@ -505,6 +513,8 @@ export default function App() {
         )}
 
         {vistaActiva === 'panel' && <PanelEstadisticas />}
+
+        {vistaActiva === 'estimar' && <EstimarTiempo />}
       </main>
 
       {mostrarFormulario && (
