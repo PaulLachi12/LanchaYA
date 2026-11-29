@@ -152,13 +152,35 @@ lanchaya/
 2. Descomprimirlo: copiar `modelo_tiempo.keras`, `preprocesador.joblib` y `metadata.json` en `lanchaya-ml/prediccion/modelos/`, y usar su `requirements.txt` (versiones exactas de Colab) en `lanchaya-ml/`.
 3. ```bash
    cd lanchaya-ml
-   py -3.12 -m venv .venv && .venv\Scriptsctivate
+   py -3.12 -m venv .venv && .venv\Scripts\activate
    pip install -r requirements.txt
    python manage.py runserver 8000
    ```
 4. En `frontend/.env` agregar `VITE_ML_URL=http://localhost:8000`.
 
 Comportamiento de la API: valida la entrada (`400` con el detalle del campo), rechaza rutas que no estaban en el entrenamiento (`400`) y, si el modelo aún no está instalado, responde una estimación referencial por velocidad supuesta (`metodo: "referencial"`); `GET /api/modelo/` responde `503`.
+
+### Instalar sin buen internet (TensorFlow pesa ~350 MB)
+`pip` no retoma una descarga cortada. Descarga los paquetes con `pip download` (o con `curl -C -`, que sí retoma) y en otra red o con datos del celular:
+```powershell
+cd lanchaya-ml
+py -3.12 -m pip download -r requirements.txt -d ruedas --only-binary=:all: --platform win_amd64 --python-version 3.12
+```
+Copia la carpeta `ruedas/` en un USB y en la laptop sin internet instala con:
+```powershell
+.venv\Scripts\python -m pip install --no-index --find-links ruedas -r requirements.txt
+```
+
+### Modo ligero: la API sin TensorFlow (solo NumPy)
+Si no se puede instalar TensorFlow, Django calcula las mismas predicciones con NumPy. `ml/exportar_numpy.py` lee los pesos del `modelo_tiempo.keras` (un zip con un HDF5) y los parámetros del `preprocesador.joblib`, y escribe `modelo_numpy.npz` y `preprocesador_numpy.json` en `lanchaya-ml/prediccion/modelos/`. Después recalcula el MAE de prueba con NumPy y lo compara con el de Colab: si no coincide, falla (hoy ambos dan 2,1781 h).
+```powershell
+pip install numpy h5py joblib            # en cualquier Python, no hace falta TensorFlow
+python ml/exportar_numpy.py              # repetir cada vez que se reentrene en Colab
+cd lanchaya-ml
+.venv\Scripts\python -m pip install -r requirements-ligero.txt
+.venv\Scripts\python manage.py runserver 8000
+```
+`prediccion/ml.py` usa Keras si está instalado (lo que pide el documento) y, si no, NumPy. Si faltan los dos, responde la estimación referencial. Hay que reexportar los archivos NumPy después de cada reentrenamiento.
 
 ### Resultados del modelo (entrenado en Colab con viajes.csv sintético)
 | MAE del modelo (h) | MAE base (h) | Filas |
@@ -168,9 +190,62 @@ Comportamiento de la API: valida la entrada (`400` con el detalle del campo), re
 ### Origen de los datos
 `viajes.csv` es **sintético**: se simula con distancia ÷ velocidad efectiva (según tipo de embarcación, sentido y temporada) más paradas y ruido. No son viajes medidos. Reemplazar por viajes reales cuando se registren (columnas: `origen,destino,tipo_embarcacion,sentido,temporada,distancia_km,duracion_horas`; ver `ml/exportar.sql`).
 
+## T08 · Clasificador de embarcaciones (Teachable Machine + React + Android)
+
+El usuario sube una foto y recibe una respuesta como «Rápido · 92 %». La clasificación ocurre en el propio dispositivo (TensorFlow.js en la web, LiteRT en Android): la foto nunca se envía a un servidor. A Django solo viaja la clase y la confianza, y queda en un historial.
+
+```
+lanchaya-ml/vision/                         app Django del historial (modelo, serializer, ViewSet, admin)
+frontend/src/pages/ClasificarFoto.jsx       página «Clasificar foto» (pestaña en el menú)
+frontend/public/modelo-embarcaciones/       zip de TensorFlow.js: model.json, metadata.json, weights.bin
+ml/teachable-machine/                       capturas de precisión por clase y matriz de confusión
+android/app/src/main/assets/                model_unquant.tflite y labels.txt
+```
+
+### API del historial
+`GET /api/clasificaciones/` lista y `POST /api/clasificaciones/` registra. Solo acepta esos dos métodos.
+
+```
+POST http://localhost:8000/api/clasificaciones/
+{ "tipo": "rapido", "confianza": 0.92, "origen": "web" }
+```
+- `tipo`: `lancha`, `rapido`, `ferry` u `otro` (sin tildes y en minúsculas).
+- `confianza`: número entre 0 y 1; fuera de rango responde `400`.
+- `origen`: `web` o `android`.
+
+El historial también se revisa en `/admin` (`python manage.py createsuperuser`).
+
+```powershell
+cd lanchaya-ml
+.venv\Scripts\activate
+python manage.py migrate
+python manage.py runserver 0.0.0.0:8000   # 0.0.0.0 solo si pruebas con un celular físico
+```
+`10.0.2.2` ya está en `ALLOWED_HOSTS` para el emulador de Android.
+
+### Cómo se arma y se entrena el modelo
+1. Fotos propias (nada de internet), 60 o más por clase: `lancha`, `rapido`, `ferry`, `otro`. Se apartan 10 por clase que no se suben, para medir la precisión real.
+2. Teachable Machine → Image Project → Standard image model, con 50 épocas, batch size 16 y learning rate 0.001.
+3. Exportar **TensorFlow.js** y descomprimir en `frontend/public/modelo-embarcaciones/`.
+4. Exportar **TensorFlow Lite → Floating point** y copiar `model_unquant.tflite` y `labels.txt` a `android/app/src/main/assets/`.
+5. Guardar el proyecto en Drive.
+
+Enlace al proyecto de Teachable Machine: _por completar_
+
+### Precisión en las 40 fotos de prueba
+_Por completar con el modelo entrenado._
+
+| Clase | Fotos de prueba | Aciertos |
+|---|---|---|
+| lancha | 10 | _por completar_ |
+| rapido | 10 | _por completar_ |
+| ferry | 10 | _por completar_ |
+| otro | 10 | _por completar_ |
+
 ## Declaración de uso de IA
 - Herramienta(s): 
 - Para qué la usamos (pasos concretos): 
 - Qué parte del código o del texto vino de la IA: 
 - Cómo verificamos que funcionaba: 
 - Qué cambiamos de lo que propuso: 
+- ¿La IA nos ayudó a elegir o etiquetar fotos? Sí o no, y cómo: 

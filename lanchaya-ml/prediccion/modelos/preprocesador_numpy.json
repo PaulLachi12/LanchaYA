@@ -1,0 +1,74 @@
+{
+ "categoricas": [
+  {
+   "columna": "origen",
+   "categorias": [
+    "caballococha",
+    "contamana",
+    "mazán",
+    "nauta",
+    "pebas",
+    "pucallpa",
+    "puerto bellavista nanay",
+    "puerto henry",
+    "puerto masusa",
+    "puerto productores",
+    "requena",
+    "santa rosa",
+    "yurimaguas"
+   ]
+  },
+  {
+   "columna": "destino",
+   "categorias": [
+    "caballococha",
+    "contamana",
+    "mazán",
+    "nauta",
+    "pebas",
+    "pucallpa",
+    "puerto bellavista nanay",
+    "puerto henry",
+    "puerto masusa",
+    "puerto productores",
+    "requena",
+    "santa rosa",
+    "yurimaguas"
+   ]
+  },
+  {
+   "columna": "tipo_embarcacion",
+   "categorias": [
+    "deslizador",
+    "lancha",
+    "rapido"
+   ]
+  },
+  {
+   "columna": "sentido",
+   "categorias": [
+    "bajada",
+    "surcada"
+   ]
+  },
+  {
+   "columna": "temporada",
+   "categorias": [
+    "creciente",
+    "vaciante"
+   ]
+  }
+ ],
+ "numericas": [
+  {
+   "columna": "distancia_km",
+   "media": 531.8472222222222,
+   "escala": 338.8770532427744
+  }
+ ],
+ "activaciones": [
+  "relu",
+  "relu",
+  "softplus"
+ ]
+}
