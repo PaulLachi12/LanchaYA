@@ -1,0 +1,6 @@
+# Alternativa sin TensorFlow (~40 MB en vez de ~400 MB). Usa los archivos exportados con
+# ml/exportar_numpy.py (modelo_numpy.npz y preprocesador_numpy.json). Mismas predicciones.
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+django-cors-headers>=4.7,<5
+numpy>=2.0

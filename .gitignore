@@ -13,3 +13,7 @@ __pycache__/
 db.sqlite3
 dist/
 node_modules/
+
+lanchaya-ml/db.sqlite3
+
+lanchaya-ml/ruedas/
