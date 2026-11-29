@@ -41,6 +41,12 @@ function autocompletar(f) {
   return { ...f, distancia_km: String(km), sentido };
 }
 
+// El modelo se entrenó con rutas entre un puerto de Iquitos y una ciudad (ida o vuelta).
+// Desde un puerto solo se ofrecen ciudades y desde una ciudad solo puertos.
+function destinosPara(origen, ciudades) {
+  return PUERTOS.includes(origen) ? ciudades : PUERTOS;
+}
+
 function Segmento({ name, valor, opciones, onChange }) {
   return (
     <div className="radio-segment" role="radiogroup">
@@ -71,6 +77,10 @@ export default function EstimarTiempo() {
   const cambiar = (e) => {
     const { name, value } = e.target;
     const nuevo = { ...form, [name]: value };
+    if (name === 'origen' && !destinosPara(value, destinos.filter((d) => !PUERTOS.includes(d))).includes(nuevo.destino)) {
+      nuevo.destino = '';
+      nuevo.distancia_km = '';
+    }
     setForm(name === 'origen' || name === 'destino' ? autocompletar(nuevo) : nuevo);
   };
 
@@ -97,7 +107,8 @@ export default function EstimarTiempo() {
     }
   }
 
-  const opciones = [...PUERTOS, ...destinos];
+  const ciudades = destinos.filter((d) => !PUERTOS.includes(d));
+  const opciones = [...PUERTOS, ...ciudades];
   const esModelo = resultado && !resultado.metodo;
 
   return (
@@ -123,7 +134,7 @@ export default function EstimarTiempo() {
                 <label htmlFor="est-destino" className="field-label">Destino</label>
                 <select id="est-destino" name="destino" className="apple-input" value={form.destino} onChange={cambiar} required>
                   <option value="">Seleccione un destino…</option>
-                  {opciones.filter((o) => o !== form.origen).map((o) => <option key={o} value={o}>{o}</option>)}
+                  {destinosPara(form.origen, ciudades).filter((o) => o !== form.origen).map((o) => <option key={o} value={o}>{o}</option>)}
                 </select>
               </div>
             </div>
